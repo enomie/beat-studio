@@ -102,6 +102,8 @@ Name, length, pattern menu, bar numbers or names, **+**, duplicate, **Bar MIDI**
 
 ### Playing and recording
 
+USB MIDI keyboards and pads connect by themselves, see [MIDI.md](MIDI.md).
+
 The keyboard above the footer is always there: click or touch a key, **◀ ▶** (or Z and X) go lower and higher.
 
 | Key | Does |
@@ -142,7 +144,7 @@ Songs from v2 keep their notes and arrangement, but not their sounds: pick a pre
 - **Language**: everything (UI, code comments, docs) is in English.
 - **Platform**: web browser, no installation.
 - **Audio**: Web Audio API (sounds generated or loaded in the browser, timing from the audio clock, not from `setTimeout`).
-- **Input**: mouse and keyboard.
+- **Input**: mouse, keyboard and USB MIDI ([MIDI.md](MIDI.md)).
 - **Tech**: vanilla JS as ES modules, no build, no dependencies. Own `styles.css` instead of Tailwind.
 
 ## Structure
@@ -162,6 +164,7 @@ js/playback.js             bar and song as sources for the sequencer
 js/sequencer.js            scheduling on the audio clock
 js/storage.js, file.js     localStorage, JSON files
 js/midi.js                 MIDI export
+js/midiin.js               USB MIDI input
 js/synth2/                 the synth: controls, voice, resonators, effects, audio thread, test page
 js/audio/presets.js        ready sounds
 js/audio/automix.js        auto mix by role

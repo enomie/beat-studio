@@ -11,6 +11,9 @@ A sound is only control values of the synth (`js/audio/presets.js`). Never write
 - [README.md](docs/README.md): what it is, how to use it, structure, deployment rules.
 - [SONGWRITING.md](docs/SONGWRITING.md): **read before writing a song or template.**
 - [VOCABULARY.md](docs/VOCABULARY.md): terms.
+- [MIDI.md](docs/MIDI.md): USB MIDI input.
 - [ROADMAP.md](docs/ROADMAP.md): what is done and what is open. Update it after every feature.
 
 Everything (UI, code comments, docs) is in English; Johann writes German. Vanilla JS, no build, no dependencies. Git: after every change, commit and push to `main` (https://github.com/enomie/beat-studio, public).
+
+Backroom Billard (`../Billard`) plays its piano and drums with this synth, from a copy: after changing `js/synth2/`, presets, kits or `js/midiin.js`, run `npm run sync:synth` there.

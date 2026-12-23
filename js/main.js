@@ -5,6 +5,7 @@ import { unlock, getContext, getOutput, getAnalyser, isReady } from './audio/eng
 import { createPlayer } from './audio/player.js';
 import { exportSong, exportBar, exportSound } from './audio/render.js';
 import { buildMidi } from './midi.js';
+import { startMidi, onMidi } from './midiin.js';
 import { createHistory } from './history.js';
 import { download } from './audio/wav.js';
 import { arpeggiate, ARP_MODES } from './arp.js';
@@ -609,15 +610,15 @@ function snap(pos) {
 }
 
 // one key while recording: snap the start, length on release
-function startRecord(entry) {
+function startRecord(entry, level = 1) {
   const pos = sequencer.position();
   const { tick, cell } = snap(pos);
   const ticks = barTicks(currentBar());
   const start = tick % ticks; // just before the end of the bar counts as beat 1
   entry.cell = cell;
-  const notes = currentBar().synths[currentSynth().id];
+  const notes = currentBar().synths[entry.synth.id];
   removeOverlap(notes, entry.pitch, start, cell, null);
-  entry.note = { pitch: entry.pitch, start, length: Math.min(cell, ticks - start), level: 1 };
+  entry.note = { pitch: entry.pitch, start, length: Math.min(cell, ticks - start), level: Math.round(level * 100) / 100 };
   entry.ticks = ticks;
   entry.notes = notes;
   entry.startPos = pos;
@@ -677,9 +678,9 @@ window.addEventListener('keydown', async (e) => {
 });
 
 // a note played live, from the computer keys or the on-screen keyboard
-async function pressKey(id, pitch, button) {
+async function pressKey(id, pitch, button, level = 1, synth = currentSynth()) {
   if (held.has(id)) return;
-  const entry = { pitch, button, voice: null, released: false, note: null };
+  const entry = { pitch, synth, button, voice: null, released: false, note: null };
   held.set(id, entry);
   button?.classList.add('down');
   await unlock();
@@ -689,8 +690,8 @@ async function pressKey(id, pitch, button) {
     arp.press(entry.pitch);
     return;
   }
-  entry.voice = playSynth(currentSynth(), { pitch: entry.pitch, level: 1 }, getContext().currentTime, Infinity);
-  if (recording && mode === 'bar') startRecord(entry);
+  entry.voice = playSynth(synth, { pitch: entry.pitch, level }, getContext().currentTime, Infinity);
+  if (recording && mode === 'bar') startRecord(entry, level);
 }
 
 function releaseKey(code) {
@@ -709,7 +710,7 @@ function releaseKey(code) {
   if (recording) finishRecord(entry);
 }
 window.addEventListener('keyup', (e) => releaseKey(e.code));
-window.addEventListener('blur', () => [...held.keys()].forEach(releaseKey));
+window.addEventListener('blur', () => [...held.keys()].filter((id) => !id.startsWith('midi:')).forEach(releaseKey));
 
 // Pitch bend: the slider springs back to the middle, arrow up and down bend while held.
 // The range (semitones) is in the sound under Playing. Bending is not recorded.
@@ -731,6 +732,46 @@ window.addEventListener('keydown', (e) => {
   setBend(BEND_KEYS[e.code]);
 });
 window.addEventListener('keyup', (e) => { if (e.code in BEND_KEYS) setBend(0); });
+
+// USB MIDI: every connected device plays the selected sound (and records like the keyboard).
+// Channel 10 (drum pads) plays the drum sound of the song that has the General MIDI role.
+const GM_ROLES = {
+  35: 'kick', 36: 'kick', 37: 'rim', 38: 'snare', 39: 'clap', 40: 'snare', 41: 'tomlow', 42: 'hat', 43: 'tomlow',
+  44: 'pedalhat', 45: 'tommid', 46: 'open', 47: 'tommid', 48: 'tomhigh', 49: 'crash', 50: 'tomhigh', 51: 'ride',
+  53: 'ridebell', 55: 'splash', 56: 'perc', 57: 'crash', 59: 'ride',
+};
+const pedals = new Set(); // devices and channels with the sustain pedal down
+const sustained = new Set(); // ids of keys let go while the pedal is down
+
+onMidi((e) => {
+  const source = `midi:${e.device}:${e.channel}`;
+  if (e.type === 'on') {
+    const drum = e.channel === 9 && model.synths.find((s) => roleOf(s) === GM_ROLES[e.note]);
+    const id = `${source}:${e.note}`;
+    if (sustained.delete(id)) releaseKey(id); // struck again under the pedal
+    pressKey(id, drum ? drum.params.rootNote : e.note, drum ? null : pianoKeys[e.note - kbBase()], e.velocity, drum || currentSynth());
+  } else if (e.type === 'off') {
+    const id = `${source}:${e.note}`;
+    if (pedals.has(source)) sustained.add(id);
+    else releaseKey(id);
+  } else if (e.type === 'sustain') {
+    if (e.value) pedals.add(source);
+    else {
+      pedals.delete(source);
+      for (const id of [...sustained]) if (id.startsWith(`${source}:`)) { sustained.delete(id); releaseKey(id); }
+    }
+  } else if (e.type === 'bend') {
+    setBend(e.value);
+  } else if (e.type === 'alloff') {
+    const prefix = e.channel === null ? `midi:${e.device}:` : `${source}:`;
+    for (const set of [pedals, sustained]) for (const id of set) if (`${id}:`.startsWith(prefix)) set.delete(id);
+    for (const id of [...held.keys()]) if (id.startsWith(prefix)) releaseKey(id);
+  }
+});
+startMidi((devices) => {
+  const info = $('midiDevices');
+  info.textContent = devices.length ? `MIDI: ${devices.join(', ')}` : '';
+});
 
 // chord selection and arpeggio
 const chordType = $('chordType');
