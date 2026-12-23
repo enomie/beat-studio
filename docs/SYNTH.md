@@ -273,6 +273,8 @@ Envelope 1 starts with attack 0.005 and sustain 0.7, the others with attack 0.01
 | `bodyKeyDecay` | High notes die sooner | 0 to 1 | 0 |
 | `bodyFelt` | Felt (touch → brightness) | 0 to 1 | 0 |
 | `bodyBoard` | Soundboard | 0 to 1 | 0 |
+| `bodyLive` | Liveliness (uneven partials) | 0 to 1 | 0 |
+| `bodyWidth` | Width (partials in stereo) | 0 to 1 | 0 |
 | `bodyHard` | Mallet hardness | 0 to 1 | 0.6 |
 | `bodyNoise` | Mallet noise | 0 to 1 | 0.2 |
 | `bodyFeed` | Oscillators feed it | 0 to 1 | 0 |
@@ -335,7 +337,7 @@ Envelope 1 starts with attack 0.005 and sustain 0.7, the others with attack 0.01
 
 | Id | Label | Values | Default |
 |---|---|---|---|
-| `fx1 … fx8` | Slot | off, drive, amp, cabinet, eq, compressor, chorus, phaser, flanger, delay, reverb | off |
+| `fx1 … fx8` | Slot | off, drive, amp, cabinet, eq, compressor, chorus, phaser, flanger, delay, resonance, reverb | off |
 
 ### Feedback (speaker → string)
 
@@ -422,6 +424,13 @@ Envelope 1 starts with attack 0.005 and sustain 0.7, the others with attack 0.01
 | `delayFeedback` | Feedback | 0 to 0.9 | 0.4 |
 | `delayTone` | Brightness | 0 to 1 | 0.5 |
 | `delayPingpong` | Left-right | off, on | off |
+
+### Resonance (open strings)
+
+| Id | Label | Values | Default |
+|---|---|---|---|
+| `resonanceMix` | Mix | 0 to 1 | 0.3 |
+| `resonanceDecay` | Rings for | 0.3 to 10 s | 2.5 |
 
 ### Reverb
 

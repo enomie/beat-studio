@@ -1,11 +1,11 @@
-# Beat Studio v2: the crazy version
+# Beat Studio: the crazy version
 
-v2 is **my own version** (Johann): a tool you can do just about anything with, but my way. It grew out of "Beat Studio for Kids", but it is no longer aimed at children.
+This is **my own version** (Johann): a tool you can do just about anything with, but my way. It grew out of "Beat Studio for Kids", but it is no longer aimed at children.
 
 - **Almost everything should be possible**: sound, beats, notes, effects without artificial limits.
 - **My way**: I decide how it is operated and how it sounds.
 
-Start it with `python3 serve.py` and open `http://localhost:8892/`.
+Start it with `python3 serve.py` and open `http://localhost:8894/`.
 
 ## The idea in four words
 
@@ -22,7 +22,7 @@ The sounds exist once per song. The notes belong to the bars.
 
 ### 1. Start a song
 
-Open **Songs …** at the top. **Lantern Nocturne 72** (concert grand; what a first visit and **Reset** start with), **Arena Rock 114**, **Five Floors 140** (16 measures through acid, trance, goa, dubstep and drum & bass), **Arena Rock 100 s** (the same song, arranged to end before 100 s, with a little Hammond organ), **Guitar Test 84** (four measures to tune the electric guitar), **Acid Test 132** (16 measures of acid techno with automation curves), **Two Voices 72** (four measures for a man's and a woman's voice) **Explosion Test 60** (four bars, four explosions from small to huge), **Car Test 60** (one bar of 16 s: key, starter, idle, gas, switched off; not a song) and **Empty** (one sound, one empty bar) each add a new song and overwrite nothing. The other example songs are in v2. Type the title in the field next to the app name and set **BPM** (30 to 300) and the **time signature** (4/4, 3/4, 5/4, 6/8, 7/8). It holds for the whole song. Bars and clips keep their number of measures; notes beyond a shorter measure are hidden, not deleted. Drum and melody patterns need 4/4, triplets are off in 7/8.
+Open **Songs …** at the top. **Lantern Nocturne 72** (concert grand; what a first visit and **Reset** start with), **Arena Rock 114**, **Five Floors 140** (16 measures through acid, trance, goa, dubstep and drum & bass), **Arena Rock 100 s** (the same song, arranged to end before 100 s, with a little Hammond organ), **Guitar Test 84** (four measures to tune the electric guitar), **Acid Test 132** (16 measures of acid techno with automation curves), **Two Voices 72** (four measures for a man's and a woman's voice) **Explosion Test 60** (four bars, four explosions from small to huge), **Car Test 60** (one bar of 16 s: key, starter, idle, gas, switched off; not a song), **Altiplano 140** (half-time dub with Andean colours) and **Empty** (one sound, one empty bar) each add a new song and overwrite nothing. The other example songs are in v2. Type the title in the field next to the app name and set **BPM** (30 to 300) and the **time signature** (4/4, 3/4, 5/4, 6/8, 7/8). It holds for the whole song. Bars and clips keep their number of measures; notes beyond a shorter measure are hidden, not deleted. Drum and melody patterns need 4/4, triplets are off in 7/8.
 
 ### 2. Make a beat
 
@@ -127,7 +127,7 @@ The panel follows the signal from left to right. It looks like the test page `sy
 | Sources | 3 oscillators (with voices), noise, FM, ring, sync. Draw into the field under **Wave** to make your own wave |
 | Resonators | String (plucked, struck, bowed, or fed by the oscillators) and Body (partials of wood, metal, skin, bell, cymbal, string) |
 | Filters | 2 filters (also as vowel filter), attack knock, brightness by pitch, Output, Playing (mono, glide, bend, drum pitch, ducking) |
-| Effects | Free order in 8 slots: drive (7 types), amp, cabinet, EQ, compressor, chorus, phaser, flanger, delay, reverb. Feedback: speaker back into the string |
+| Effects | Free order in 8 slots: drive (7 types), amp, cabinet, EQ, compressor, chorus, phaser, flanger, delay, resonance, reverb. Feedback: speaker back into the string |
 | LFOs | 4 LFOs, their shape can be drawn too |
 | Modulation | "What moves what": up to 12 links from LFO, envelope, touch, key or chance to a control; 4 envelopes (1 = volume) |
 
@@ -160,6 +160,7 @@ js/report.js, js/check.js   nothing fails silently: reports once, as "[check] �
 js/model.js                state, templates, loading (also older songs)
 js/patterns.js             drum rhythms and melodies
 js/roles.js                which drum role a sound has
+js/kits.js                 drumkits: which preset plays which role
 js/playback.js             bar and song as sources for the sequencer
 js/sequencer.js            scheduling on the audio clock
 js/storage.js, file.js     localStorage, JSON files
@@ -181,9 +182,9 @@ js/ui/                     piano roll, sound tabs, controls, song editor, automa
 - No microphone/backend needed, PHP is not used (yet).
 
 **Old version in the browser?**
-- Locally always start with `python3 serve.py` (port 8892), not with `python3 -m http.server`.
+- Locally always start with `python3 serve.py` (port 8894), not with `python3 -m http.server`.
 - To get rid of the old cache once: `Cmd+Shift+Delete`, **only** "Cached images and files" (keep site data, otherwise the song is gone). Download it first to be safe.
-- Test without cache: `http://127.0.0.1:8892/` (separate storage, the song from `localhost` is missing there).
+- Test without cache: `http://127.0.0.1:8894/` (separate storage, the song from `localhost` is missing there).
 - Apache: copy `.htaccess` (hidden) along, needs `mod_headers`.
 
 ## Drumkits

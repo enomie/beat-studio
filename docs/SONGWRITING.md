@@ -28,4 +28,4 @@ Give bars names (Intro, Build, Drop, Break, Out). Use the lanes for parts that p
 
 Open the song and look at the console: everything out of range is reported as `[check] …` (notes, unknown controls, values and curves outside their range, audio far into the limiter or not a number; `js/check.js`). A new song adds its notes through `fitLength` where it may cut them at the end of the bar.
 
-Render in the browser with `createPlayer(ctx, out, getBpm, { offline: true })`, call `flush()` before `startRendering()` (see `js/audio/render.js`), and look at the levels. Use `http://127.0.0.1:8892/`, not `localhost`, which has the real songs. Say clearly that the song was not listened to.
+Render in the browser with `createPlayer(ctx, out, getBpm, { offline: true })`, call `flush()` before `startRendering()` (see `js/audio/render.js`), and look at the levels. Use `http://127.0.0.1:8894/`, not `localhost`, which has the real songs. Say clearly that the song was not listened to.
