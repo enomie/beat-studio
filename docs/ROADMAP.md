@@ -57,6 +57,7 @@ Everything comes from the synth, no special models. Code: `js/synth2/`, ready so
 ## Ideas noted, not started (2026-12-23)
 
 - [x] **USB MIDI input** ([MIDI.md](MIDI.md)). Open: try with real devices; several sounds at once (per device or channel); knobs and faders
+- [x] MIDI octave − / + in the top bar (and at the instrument in Backroom Billard); only the page in front plays. Open: try with a real keyboard
 - [x] **Engine in Backroom Billard**: piano and jazz drums play with this synth (copied with `npm run sync:synth` there). In multiplayer a pianist and a drummer play together live. Open: try it in two browsers and with real MIDI devices
 
 ## To check by ear or by hand

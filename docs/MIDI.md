@@ -25,6 +25,10 @@ Arp live works with MIDI keys too. Knobs and faders do nothing yet.
 
 The same input (`js/midiin.js`, copied there with the synth) plays the grand piano and the jazz drums, in multiplayer also together; see `_docs/instruments.md` in that project.
 
+## Octave
+
+− and + next to the device name (top bar) shift the keyboard by octaves (up to 4), also for keyboards with few keys. It is remembered. Drum pads on channel 10 are never shifted. Only the page in front plays, so that two open tabs do not sound at once.
+
 ## Code
 
 `js/midiin.js` (devices and messages), the end of the playing section in `js/main.js`.

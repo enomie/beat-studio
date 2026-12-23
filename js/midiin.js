@@ -22,13 +22,58 @@ export function parseMidi([status, a, b = 0], device = '') {
 
 const send = (event) => listeners.forEach((fn) => fn(event));
 
+// Octave of the keyboard, for keyboards with few keys. It is applied here, once, so that every listener gets
+// the note that sounds. Each profile (an app or an instrument) remembers its own.
+const MAX_OCTAVE = 4;
+let profile = 'studio';
+let octave = 0;
+const sounding = new Map(); // device:channel:key -> the note it started, so its end matches after a change
+
+function stored() {
+  try { return localStorage.getItem(`midi-octave:${profile}`); } catch { return null; }
+}
+
+export function setOctaveProfile(name, fallback = 0) {
+  profile = name;
+  const value = stored();
+  octave = value === null ? fallback : Number(value) || 0;
+  return octave;
+}
+
+export function stepOctave(by) {
+  octave = Math.max(-MAX_OCTAVE, Math.min(MAX_OCTAVE, octave + by));
+  try { localStorage.setItem(`midi-octave:${profile}`, octave); } catch { /* not remembered */ }
+  return octave;
+}
+
+export const getOctave = () => octave;
+
+// A parsed event as the listeners get it, or null if it is not for this page.
+export function route(event) {
+  if (event.type !== 'on' && event.type !== 'off') return event;
+  const key = `${event.device}:${event.channel}:${event.note}`;
+  if (event.type === 'off') {
+    const note = sounding.get(key);
+    sounding.delete(key);
+    return note === undefined ? null : { ...event, note };
+  }
+  // only the page in front plays: every open tab gets the keyboard, and they would all sound at once
+  if (globalThis.document?.hasFocus && !document.hasFocus()) return null;
+  // drum pads (channel 10) say which drum, not which pitch
+  const note = event.channel === 9 ? event.note : event.note + 12 * octave;
+  if (note < 0 || note > 127) return null;
+  sounding.set(key, note);
+  return { ...event, note };
+}
+
 function connect() {
   const present = [];
   for (const input of access.inputs.values()) {
     if (input.state !== 'connected') continue;
     present.push(input.name ?? 'MIDI');
     input.onmidimessage ??= ({ data }) => {
-      const event = parseMidi(data, input.id);
+      const parsed = parseMidi(data, input.id);
+      const event = parsed && route(parsed);
       if (event) send(event);
     };
   }

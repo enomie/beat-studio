@@ -5,7 +5,7 @@ import { unlock, getContext, getOutput, getAnalyser, isReady } from './audio/eng
 import { createPlayer } from './audio/player.js';
 import { exportSong, exportBar, exportSound } from './audio/render.js';
 import { buildMidi } from './midi.js';
-import { startMidi, onMidi } from './midiin.js';
+import { startMidi, onMidi, setOctaveProfile, stepOctave } from './midiin.js';
 import { createHistory } from './history.js';
 import { download } from './audio/wav.js';
 import { arpeggiate, ARP_MODES } from './arp.js';
@@ -768,7 +768,16 @@ onMidi((e) => {
     for (const id of [...held.keys()]) if (id.startsWith(prefix)) releaseKey(id);
   }
 });
+function showMidiOctave(octave) {
+  $('midiOctaveLabel').textContent = `Oct ${octave > 0 ? '+' : ''}${octave}`;
+}
+showMidiOctave(setOctaveProfile('studio'));
+for (const [id, by] of [['midiOctaveDown', -1], ['midiOctaveUp', 1]]) {
+  $(id).addEventListener('mousedown', (e) => e.preventDefault()); // the keys stay with the instrument
+  $(id).addEventListener('click', () => showMidiOctave(stepOctave(by)));
+}
 startMidi((devices) => {
+  $('midiOctave').hidden = !devices.length;
   const info = $('midiDevices');
   info.textContent = devices.length ? `MIDI: ${devices.join(', ')}` : '';
 });
