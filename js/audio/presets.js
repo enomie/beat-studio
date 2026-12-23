@@ -57,6 +57,19 @@ export const SYNTH_PRESETS = [
     osc1Level: 0, stringLevel: 1, stringExcite: 'bow', stringBright: 0.6, stringPos: 0.13, stringHard: 0.5, stringDecay: 6, filter1Type: 'off',
     env1Attack: 0.12, env1Sustain: 0.8, env1Release: 0.2, lfo1Fade: 0.8, volume: 0.9, ...slots(['lfo1', 'pitch', 0.07]),
   }),
+  // double bass: the same string, plucked with the finger or bowed
+  preset('guitar', 'kontrabass', 'Kontrabass (pizzicato)', 1, {
+    ...guitar, stringDecay: 3.5, stringBright: 0.35, stringPos: 0.25, stringHard: 0.25, env1Release: 0.12,
+    knockLevel: 0.25, knockTone: 90, knockLength: 0.04, volume: 1.3,
+    fx1: 'eq', eqLow: 3, eqMid: 2, eqMidFreq: 220, fx2: 'reverb', reverbMix: 0.06, reverbSize: 0.4,
+    ...slots(['velocity', 'stringHard', 0.25]),
+  }),
+  preset('guitar', 'kontrabassarco', 'Kontrabass (arco)', 1, {
+    osc1Level: 0, stringLevel: 1, stringExcite: 'bow', stringBright: 0.45, stringPos: 0.12, stringHard: 0.55, stringDecay: 5, filter1Type: 'off',
+    env1Attack: 0.14, env1Sustain: 0.8, env1Release: 0.18, lfo1Rate: 4.8, lfo1Fade: 1.2, volume: 0.75,
+    fx1: 'eq', eqLow: 3, eqMid: 2, eqMidFreq: 250, fx2: 'reverb', reverbMix: 0.08, reverbSize: 0.45,
+    ...slots(['lfo1', 'pitch', 0.06]),
+  }),
 
   drum('kick', 'Kick', 33, { osc1Wave: 'sine', osc1Level: 1, ...shot(0.45), env2Attack: 0.001, env2Decay: 0.07, volume: 1.2, duckSource: 'on', ...slots(['env2', 'pitch', 0.75]) }),
   drum('boom', 'Boom (808)', 31, { osc1Wave: 'sine', osc1Level: 1, ...shot(2), env2Attack: 0.001, env2Decay: 0.09, fx1: 'drive', driveAmount: 0.15, volume: 1.1, ...slots(['env2', 'pitch', 0.55]) }),

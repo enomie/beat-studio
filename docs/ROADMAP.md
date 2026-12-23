@@ -26,6 +26,8 @@ Everything comes from the synth, no special models. Code: `js/synth2/`, ready so
 - [x] Liveliness and stereo width of the body partials (`bodyLive`, `bodyWidth`); used by the grand, judged better by ear
 - [x] Sympathetic resonance (effect `resonance`); used by the grand, judged good by ear
 - [x] Grand piano retuned against recordings (hammer, two-stage decay, more overtones) after testers heard a Wurlitzer-like synth; judged good by ear
+- [x] Double bass: presets **Kontrabass (pizzicato)** and **Kontrabass (arco)** (synth values only)
+- [ ] Kontrabass: listen and tune by ear
 
 - [x] v4: every control works on every sound (`js/synth2/wake.js`); body partials, stiffness, width and keytrack no longer only work in special cases
 - [x] v4: every control measured one by one on every preset; `routing`, `noteEnd` and attack knock moved to where they belong
