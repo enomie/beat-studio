@@ -23,7 +23,7 @@ Arp live works with MIDI keys too. Knobs and faders do nothing yet.
 
 ## In Backroom Billard
 
-The same input (`js/midiin.js`, copied there with the synth) plays the grand piano and the jazz drums; see `_docs/instruments.md` in that project.
+The same input (`js/midiin.js`, copied there with the synth) plays the grand piano and the jazz drums, in multiplayer also together; see `_docs/instruments.md` in that project.
 
 ## Code
 
