@@ -151,6 +151,7 @@ Terms are in [VOCABULARY.md](VOCABULARY.md).
 
 ```
 index.html                 page
+docs/                      documentation
 styles.css                 styles
 js/main.js                 wires audio, sequencer and interface
 js/report.js, js/check.js   nothing fails silently: reports once, as "[check] …" in the console
