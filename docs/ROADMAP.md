@@ -38,6 +38,7 @@ Everything comes from the synth, no special models. Code: `js/synth2/`, ready so
 - [ ] Genre presets: listen and tune by ear
 - [ ] **Five Floors 140** (`js/songs/genres.js`): listen (checked by measurement only)
 - [ ] Listen to all kits; weakest matches by measurement: rim 909, ride bell, triangle, snare 808, the lo-fi drums, brushes
+- [x] Jazz kit reworked (2026-12-23): ride with a stick ping, longer brush sweep, audible pedal hi-hat, open hi-hat added, toms less electronic, softer hits duller. Checked by measurement only, listen to it
 
 ## Piano roll and song
 

@@ -29,9 +29,10 @@ export const KITS = [
   { id: 'jazz', label: 'Jazz', parts: [
     ['kickjazz', 'kick', 1.76, 0],
     ['snarejazz', 'snare', 1.08, 0],
-    ['ride', 'ride', 0.55, 0.24],
-    ['pedalhat', 'pedalhat', 2.21, 0.18],
+    ['ridejazz', 'ride', 0.48, 0.24],
+    ['pedalhatjazz', 'pedalhat', 1.3, 0.18],
     ['hatjazz', 'hat', 1.21, 0.18],
+    ['openhatjazz', 'open', 1.0, 0.18],
     ['besen', 'swirl', 1.63, -0.26],
     ['tomjazzhigh', 'tomhigh', 0.84, -0.28],
     ['tomjazzlow', 'tomlow', 1.19, 0.28],
