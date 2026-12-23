@@ -5,7 +5,7 @@ import { unlock, getContext, getOutput, getAnalyser, isReady } from './audio/eng
 import { createPlayer } from './audio/player.js';
 import { exportSong, exportBar, exportSound } from './audio/render.js';
 import { buildMidi } from './midi.js';
-import { startMidi, onMidi, setOctaveProfile, stepOctave } from './midiin.js';
+import { startMidi, onMidi, setOctaveProfile, stepOctave, noteName as midiName, needsClick } from './midiin.js';
 import { createHistory } from './history.js';
 import { download } from './audio/wav.js';
 import { arpeggiate, ARP_MODES } from './arp.js';
@@ -744,6 +744,7 @@ const pedals = new Set(); // devices and channels with the sustain pedal down
 const sustained = new Set(); // ids of keys let go while the pedal is down
 
 onMidi((e) => {
+  if (e.type === 'on') $('midiNote').textContent = needsClick() ? 'Click the page once for sound' : `${midiName(e.key)} → ${midiName(e.note)}`;
   const source = `midi:${e.device}:${e.channel}`;
   if (e.type === 'on') {
     const drum = e.channel === 9 && model.synths.find((s) => roleOf(s) === GM_ROLES[e.note]);

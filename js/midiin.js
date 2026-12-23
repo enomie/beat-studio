@@ -48,6 +48,12 @@ export function stepOctave(by) {
 
 export const getOctave = () => octave;
 
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+export const noteName = (note) => `${NAMES[note % 12]}${Math.floor(note / 12) - 1}`;
+
+// Web MIDI is no click: until the page had one, the browser plays nothing.
+export const needsClick = () => globalThis.navigator?.userActivation?.hasBeenActive === false;
+
 // A parsed event as the listeners get it, or null if it is not for this page.
 export function route(event) {
   if (event.type !== 'on' && event.type !== 'off') return event;
@@ -60,10 +66,9 @@ export function route(event) {
   // only the page in front plays: every open tab gets the keyboard, and they would all sound at once
   if (globalThis.document?.hasFocus && !document.hasFocus()) return null;
   // drum pads (channel 10) say which drum, not which pitch
-  const note = event.channel === 9 ? event.note : event.note + 12 * octave;
-  if (note < 0 || note > 127) return null;
+  const note = event.channel === 9 ? event.note : Math.max(0, Math.min(127, event.note + 12 * octave));
   sounding.set(key, note);
-  return { ...event, note };
+  return { ...event, note, key: event.note }; // key: as the device sent it
 }
 
 function connect() {

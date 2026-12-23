@@ -19,11 +19,12 @@
     <canvas id="scope" data-tone="beat" aria-hidden="true"></canvas>
     <div class="bar-actions">
       <div id="midiOctave" class="group" hidden>
+        <span id="midiDevices" class="midi-octave-label dim"></span>
         <button id="midiOctaveDown" class="btn" type="button" title="MIDI keyboard one octave lower" aria-label="MIDI octave down">−</button>
         <span id="midiOctaveLabel" class="midi-octave-label" role="status"></span>
         <button id="midiOctaveUp" class="btn" type="button" title="MIDI keyboard one octave higher" aria-label="MIDI octave up">+</button>
+        <span id="midiNote" class="midi-octave-label" role="status"></span>
       </div>
-      <span id="midiDevices" class="dim"></span>
       <div class="group">
         <button id="undo" class="btn" type="button" title="Undo last change" aria-label="Undo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
         <button id="redo" class="btn" type="button" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
