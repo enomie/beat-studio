@@ -59,14 +59,16 @@ export const SYNTH_PRESETS = [
   }),
   // double bass: the same string, plucked or bowed. "strike" for the pluck: the noise of "pluck" left the fundamental
   // far below the overtones, and the notes sounded an octave high
+  // the string is picked near the bridge: small speakers cannot play 41 Hz, the ear only finds that pitch from a
+  // full row of overtones (with little more than the 2nd and 3rd it heard an octave high)
   preset('guitar', 'kontrabass', 'Kontrabass (pizzicato)', 1, {
-    ...guitar, stringExcite: 'strike', stringDecay: 3.5, stringBright: 0.35, stringPos: 0.25, stringHard: 0.6, env1Release: 0.12,
+    ...guitar, stringExcite: 'strike', stringDecay: 3.5, stringBright: 0.55, stringPos: 0.11, stringHard: 0.75, env1Release: 0.12,
     knockLevel: 0.25, knockTone: 90, knockLength: 0.04, volume: 1.1,
     fx1: 'eq', eqLow: 3, eqMid: 2, eqMidFreq: 220, fx2: 'reverb', reverbMix: 0.06, reverbSize: 0.4,
     ...slots(['velocity', 'stringHard', 0.25]),
   }),
   preset('guitar', 'kontrabassarco', 'Kontrabass (arco)', 1, {
-    osc1Level: 0, stringLevel: 1, stringExcite: 'bow', stringBright: 0.45, stringPos: 0.12, stringHard: 0.55, stringDecay: 5, filter1Type: 'off',
+    osc1Level: 0, stringLevel: 1, stringExcite: 'bow', stringBright: 0.45, stringPos: 0.11, stringHard: 0.55, stringDecay: 5, filter1Type: 'off',
     env1Attack: 0.14, env1Sustain: 0.8, env1Release: 0.18, lfo1Rate: 4.8, lfo1Fade: 1.2, volume: 0.75,
     fx1: 'eq', eqLow: 3, eqMid: 2, eqMidFreq: 250, fx2: 'reverb', reverbMix: 0.08, reverbSize: 0.45,
     ...slots(['lfo1', 'pitch', 0.06]),
