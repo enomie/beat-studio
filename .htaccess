@@ -1,0 +1,6 @@
+# Browser should check before every use whether the file has changed
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

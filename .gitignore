@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
+
+# Audio renders
+renders/
+
+# Editor, logs, side copies, secrets
+.vscode/
+.idea/
+*.log
+*.bak
+*.orig
+*.swp
+.env
