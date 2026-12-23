@@ -7,6 +7,8 @@ This is **my own version** (Johann): a tool you can do just about anything with,
 
 Start it with `python3 serve.py` and open `http://localhost:8894/`.
 
+**Live:** <https://unzine.net/unseen/sound/beat-studio/v05/>
+
 ## The idea in four words
 
 | Word | What it is |
