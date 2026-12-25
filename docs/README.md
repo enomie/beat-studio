@@ -55,12 +55,12 @@ A good start: *Intro* (few sounds), *Verse*, *Chorus* (everything), *Break* (no 
 
 ### 5. Arrange the song
 
-In the **Song** panel, select a bar above, then click an empty measure on a lane: the bar is placed there.
+In the **Song** panel, select a bar above, then click an empty spot on a lane: the bar is placed there.
 
 - Lanes play **at the same time**. Beat on lane 1, a long melody bar on lane 2 below it.
 - Click a clip to open its bar above.
 - Drag a clip to move it, drag its edge to trim it, right-click to delete it.
-- A clip occupies whole measures. A bar shorter than 16 steps leaves a pause.
+- A clip is as long as its bar: bars of 4 or 8 steps sit side by side, on any beat. A click just behind a short clip attaches to it. Longer bars start on a measure.
 - **+** adds a lane (up to 99). The timeline has 256 measures. **Zoom − / +** sits centered below the timeline.
 - Press **▶ Song** on an empty song and all bars are filled in one after another.
 

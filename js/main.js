@@ -30,7 +30,7 @@ import { startScope } from './ui/scope.js';
 import { setupFolding } from './ui/fold.js';
 import { createAutomationCurve } from './ui/automationcurve.js';
 import { installInputGuard, isEditable } from './ui/input-guard.js';
-import { TICKS_PER_STEP, TICKS_PER_TRIPLET, SONG_STEPS, BAR_STEPS, barTicks, barSpan, METER, METERS, STEP_COUNT, setMeter } from './constants.js';
+import { TICKS_PER_STEP, TICKS_PER_TRIPLET, SONG_STEPS, BAR_STEPS, barTicks, slotGrid, METER, METERS, STEP_COUNT, setMeter } from './constants.js';
 
 installInputGuard();
 
@@ -536,9 +536,10 @@ async function toggle(which) {
 function fillSong() {
   let start = songSteps(model); // 0, the song is empty
   for (const bar of model.bars) {
-    if (start + barSpan(bar) > SONG_STEPS) break;
+    start = Math.ceil(start / slotGrid(bar)) * slotGrid(bar);
+    if (start + bar.steps > SONG_STEPS) break;
     model.song.clips.push({ id: model.nextId++, bar: bar.id, lane: 0, start, length: bar.steps, offset: 0 });
-    start += barSpan(bar);
+    start += bar.steps;
   }
   song.render();
   persist();

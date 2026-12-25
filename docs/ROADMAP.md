@@ -50,6 +50,7 @@ Everything comes from the synth, no special models. Code: `js/synth2/`, ready so
 - [x] Notes of other sounds outlined in their color, eye button to hide them
 - [x] View centers on the notes, middle C marked
 - [x] Click a clip to open its bar
+- [x] Bars of 4 and 8 steps sit side by side in the song (a clip is as long as its bar)
 - [x] Stop mark (✕ Stop): damps everything an instrument has ringing, also in WAV and MIDI; not part of note selection and copy
 - [ ] Stop mark: check by ear, also with a long `resonance` sound (grand)
 - [x] Playhead in the piano roll and curves during Song playback, while the selected bar plays

@@ -25,7 +25,7 @@ import { roleOfPreset, isRole } from './roles.js';
 import { isMixRole } from './audio/automix.js';
 import { restoreAuto } from './automation.js';
 import { checkModel } from './check.js';
-import { STEP_COUNT, TICKS_PER_MEASURE, LANES, MAX_LANES, SONG_STEPS, METER, setMeter, MAX_NAME, MAX_SYNTHS, MAX_NOTES, BAR_STEPS, MAX_BAR_TICKS, barSpan, SOUND_COLORS } from './constants.js';
+import { STEP_COUNT, TICKS_PER_MEASURE, LANES, MAX_LANES, SONG_STEPS, METER, setMeter, MAX_NAME, MAX_SYNTHS, MAX_NOTES, BAR_STEPS, MAX_BAR_TICKS, slotGrid, SOUND_COLORS } from './constants.js';
 
 // Allowed values per control. Loaded files can contain anything: numbers are clamped to the
 // allowed range, choices must exist. So no file can break the sound.
@@ -223,20 +223,36 @@ export function removeBar(model, index) {
   model.selectedBar = Math.min(model.selectedBar, model.bars.length - 1);
 }
 
-// Start of the bar the clip is in (in 16ths). A clip always occupies the whole bar:
+// Start of the bar the clip is in (in 16ths). A clip always occupies the length of its bar:
 // what it does not play (cut start or end) remains a rest.
 export function clipSlot(clip) {
   return clip.start - clip.offset;
 }
 
-// end of the last occupied bar in 16ths (0 = song is empty)
+// end of the last occupied measure in 16ths (0 = song is empty)
 export function songSteps(model) {
-  return model.song.clips.reduce((max, c) => Math.max(max, clipSlot(c) + clipSpan(model, c)), 0);
+  const end = model.song.clips.reduce((max, c) => Math.max(max, clipSlot(c) + clipSpan(model, c)), 0);
+  return Math.ceil(end / STEP_COUNT) * STEP_COUNT;
 }
 
-// whole measures a clip occupies, in 16ths
+// 16ths a clip occupies: the length of its bar
 export function clipSpan(model, clip) {
-  return barSpan(barById(model, clip.bar));
+  return barById(model, clip.bar).steps;
+}
+
+// Moves clips right until none overlaps another on its lane and each starts on the grid of its bar.
+// barOf(id) gives the bar. Returns false if the song would get too long.
+function settleClips(clips, barOf) {
+  const end = new Map(); // lane -> first free 16th
+  for (const c of [...clips].sort((a, b) => clipSlot(a) - clipSlot(b))) {
+    const bar = barOf(c.bar);
+    const grid = slotGrid(bar);
+    const slot = Math.ceil(Math.max(clipSlot(c), end.get(c.lane) ?? 0) / grid) * grid;
+    if (slot + bar.steps > SONG_STEPS) return false;
+    c.start = slot + c.offset;
+    end.set(c.lane, slot + bar.steps);
+  }
+  return true;
 }
 
 // Change the length of a bar. Notes beyond the end stay stored (hidden, not played) and come back
@@ -252,14 +268,7 @@ export function setBarSteps(model, bar, steps) {
     const offset = Math.min(c.offset, steps - 1);
     return { ...c, offset, start: slot + offset, length: full ? steps : Math.min(c.length, steps - offset) };
   });
-  const span = (c) => barSpan(c.bar === bar.id ? { steps } : barById(model, c.bar));
-  const end = new Map(); // lane -> first free 16th
-  for (const c of [...clips].sort((a, b) => clipSlot(a) - clipSlot(b))) {
-    const slot = Math.max(clipSlot(c), end.get(c.lane) ?? 0);
-    if (slot + span(c) > SONG_STEPS) return false;
-    c.start = slot + c.offset;
-    end.set(c.lane, slot + span(c));
-  }
+  if (!settleClips(clips, (id) => (id === bar.id ? { steps } : barById(model, id)))) return false;
   bar.steps = steps;
   model.song.clips = clips;
   return true;
@@ -280,8 +289,11 @@ export function changeMeter(model, id) {
     const { steps } = barById(model, c.bar);
     c.offset = Math.min(c.offset, steps - 1);
     c.length = full ? steps : Math.min(c.length, steps - c.offset);
-    c.start = measure * STEP_COUNT + c.offset;
+    c.start = Math.floor(measure * STEP_COUNT) + c.offset;
   }
+  // short bars became whole measures in other meters: push apart what now overlaps
+  settleClips(model.song.clips, (id) => barById(model, id));
+  model.song.clips = model.song.clips.filter((c) => clipSlot(c) + clipSpan(model, c) <= SONG_STEPS);
 }
 
 // ---- save / load ----
@@ -421,6 +433,6 @@ function restoreClip(model, c) {
   if (c.lane < 0 || c.lane >= MAX_LANES) return null;
   if (c.offset < 0 || c.length < 1 || c.offset + c.length > bar.steps) return null;
   const slot = c.start - c.offset;
-  if (slot < 0 || slot % STEP_COUNT !== 0 || slot + barSpan(bar) > SONG_STEPS) return null;
+  if (slot < 0 || slot % slotGrid(bar) !== 0 || slot + bar.steps > SONG_STEPS) return null;
   return { id: c.id, bar: c.bar, lane: c.lane, start: c.start, length: c.length, offset: c.offset };
 }

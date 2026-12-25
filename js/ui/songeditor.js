@@ -1,15 +1,15 @@
 // Song editor: place clips (bars) on song lanes.
-//   LMB on empty space     puts the selected bar into this measure
-//   LMB drag on a clip     moves by whole measures (also to another lane)
+//   LMB on empty space     puts the selected bar here
+//   LMB drag on a clip     moves by measures, short bars by beats (also to another lane)
 //   LMB on a clip edge     trims from the left or right
 //   LMB on a clip          (also after a drag) selects its bar above
 //   RMB on a clip          deletes
-// A clip always occupies the whole measure (dashed frame). Trimmed parts are a pause,
-// the next clip only starts in the next measure. Per lane a measure belongs to one clip.
+// A clip occupies the length of its bar (dashed frame), so bars of 4 or 8 steps sit side by side.
+// Trimmed parts are a pause. Clips on a lane never overlap.
 
 import { muteButton } from './mutebutton.js';
 import { clipSlot, clipSpan, barById } from '../model.js';
-import { MAX_LANES, SONG_STEPS, SONG_MEASURES, STEP_COUNT, BEAT_TICKS, TICKS_PER_STEP, barSpan } from '../constants.js';
+import { MAX_LANES, SONG_STEPS, SONG_MEASURES, STEP_COUNT, BEAT_TICKS, TICKS_PER_STEP, slotGrid } from '../constants.js';
 
 const ZOOM = [3, 5, 8, 12, 16, 24, 32]; // width of a 16th in px per step
 const LANE_H = 36;
@@ -154,7 +154,7 @@ export function createSongEditor(container, model, { onChange, onPick, isMuted, 
     }
   }
 
-  // are the measures from slot still free on this lane (except for the clip itself)?
+  // are the steps from slot still free on this lane (except for the clip itself)?
   function isFree(lane, slot, span, exceptId) {
     return model.song.clips.every((c) => c.id === exceptId || c.lane !== lane
       || clipSlot(c) >= slot + span || slot >= clipSlot(c) + clipSpan(model, c));
@@ -171,9 +171,16 @@ export function createSongEditor(container, model, { onChange, onPick, isMuted, 
 
   function place(x, y) {
     const lane = laneAt(y);
-    const slot = Math.floor(x / stepW / STEP_COUNT) * STEP_COUNT;
     const bar = model.bars[model.selectedBar];
-    if (slot + barSpan(bar) > SONG_STEPS || !isFree(lane, slot, barSpan(bar))) return;
+    const at = x / stepW;
+    const size = Math.min(bar.steps, STEP_COUNT);
+    let slot = Math.floor(at / size) * size;
+    // a clip ending between the grid line and the click: attach to it
+    for (const c of model.song.clips) {
+      const end = clipSlot(c) + clipSpan(model, c);
+      if (c.lane === lane && end > slot && end <= at && end % slotGrid(bar) === 0) slot = end;
+    }
+    if (slot + bar.steps > SONG_STEPS || !isFree(lane, slot, bar.steps)) return;
     model.song.clips.push({ id: model.nextId++, bar: bar.id, lane, start: slot, length: bar.steps, offset: 0 });
     render();
     onChange();
@@ -214,8 +221,8 @@ export function createSongEditor(container, model, { onChange, onPick, isMuted, 
     let next;
 
     if (drag.mode === 'move') {
-      // whole measures only
-      const slot = Math.min(SONG_STEPS - clipSpan(model, clip), Math.max(0, Math.round((clipSlot(orig) + dx) / STEP_COUNT) * STEP_COUNT));
+      const grid = slotGrid(barById(model, clip.bar));
+      const slot = Math.min(SONG_STEPS - clipSpan(model, clip), Math.max(0, Math.round((clipSlot(orig) + dx) / grid) * grid));
       next = { start: slot + orig.offset, lane: laneAt(y), length: orig.length, offset: orig.offset };
       if (!isFree(next.lane, slot, clipSpan(model, clip), clip.id)) return;
     } else if (drag.mode === 'right') {

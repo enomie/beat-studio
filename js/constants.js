@@ -25,8 +25,8 @@ export function setMeter(id) {
 setMeter('4/4');
 export const MAX_BAR_TICKS = 512 * TICKS_PER_STEP;
 export const barTicks = (bar) => bar.steps * TICKS_PER_STEP;
-// whole measures a bar takes in the song, in 16ths (short bars leave a pause)
-export const barSpan = (bar) => Math.ceil(bar.steps / STEP_COUNT) * STEP_COUNT;
+// where a bar may start in the song, in 16ths: short bars (4, 8) on any beat, all others on a measure
+export const slotGrid = (bar) => (bar.steps < STEP_COUNT ? BEAT_TICKS / TICKS_PER_STEP : STEP_COUNT);
 
 export const LANES = 4;            // lanes in the song editor at the start
 export const MAX_LANES = 99;       // no more can be added with "+"

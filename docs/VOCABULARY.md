@@ -51,7 +51,7 @@ Exceptions: the synth (`js/synth2/`) says `velocity` for the touch of a note, an
 | Term (UI) | Code | Meaning |
 |---|---|---|
 | **Song** | `song` | All clips. |
-| **Clip** | `clip` | A bar (or part of one) on a lane. Always occupies the whole measure. |
+| **Clip** | `clip` | A bar (or part of one) on a lane. Occupies the length of its bar. |
 | **Lane** | `lane`, `LANES` | One of the 4 rows in the song editor. |
 | **Source** | `source` | What the sequencer plays: `barSource` (one bar as a loop) or `songSource`. |
 
