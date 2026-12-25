@@ -173,7 +173,7 @@ js/audio/presets.js        ready sounds
 js/audio/automix.js        auto mix by role
 js/audio/render.js, wav.js WAV export
 js/audio/wavworker.js      worker: levels, trims and encodes the rendered song
-js/ui/                     piano roll, sound tabs, controls, song editor, automation, collapsible panels with stacking headers
+js/ui/                     piano roll, sound tabs, controls, song editor, automation, collapsible panels
 ```
 
 **Deployment**: the folder is copied unchanged into any directory on the Apache/PHP server, e.g. `https://server/beat/`. These rules apply so that "file not found" never appears:

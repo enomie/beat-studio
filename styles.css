@@ -370,12 +370,6 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 .collapsed > .panel-head:has(+ .sound-head) { margin-bottom: 0; border-bottom: 1px solid var(--line); }
 .collapsed > .sound-head { margin-bottom: calc(-1 * var(--gap)); border-bottom: 0; }
 
-/* headers of the panels scrolled past, stacked below the top bar */
-.panel-dock { position: fixed; z-index: 4; }
-.dock-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 40px; padding: 0 var(--gap); font: inherit; font-weight: 700; text-align: left; color: var(--accent); background: var(--panel); border: 1px solid var(--line); border-top: 0; cursor: pointer; }
-.dock-bar[hidden] { display: none; }
-.dock-bar.passed .fold::before { transform: translateX(-2px) rotate(-45deg); }
-
 /* one small size for every button and field */
 :is(.btn, .chip, select, input:not([type="range"], [type="file"])), #songTitle, #barName, #synthName, .song-wrap > .song-add, .zoom-row .chip { height: var(--tap); min-height: 0; padding-top: 0; padding-bottom: 0; font-size: 0.8rem; }
 :is(.btn, .chip) { padding-left: 8px; padding-right: 8px; min-width: var(--tap); }

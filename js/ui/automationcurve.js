@@ -163,7 +163,7 @@ export function createAutomationCurve(section, { sources, getBar, getBarNumber, 
     frame.style.scrollMarginBottom = `${innerHeight - foot.getBoundingClientRect().top + 8}px`;
     const { top, bottom } = frame.getBoundingClientRect();
     const curveTop = bottom - section.offsetHeight;
-    const covered = parseFloat(frame.closest('section').style.scrollMarginTop) || 0;
+    const covered = document.querySelector('header').getBoundingClientRect().bottom; // the sticky top bar
     if (curveTop < covered || bottom > foot.getBoundingClientRect().top || top > innerHeight) {
       frame.scrollIntoView({ block: 'end', behavior: 'smooth' });
     }

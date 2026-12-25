@@ -30,56 +30,6 @@ export function setupFolding() {
       try { localStorage.setItem(KEY, JSON.stringify([...folded])); } catch { /* private mode */ }
     });
   }
-  setupDock();
-}
-
-// Scrolling down, the headers of the panels stay below the top bar, stacked. A click brings the panel back.
-function setupDock() {
-  const top = document.querySelector('header');
-  const sections = [...document.querySelectorAll('.panel-head')].map((head) => head.parentElement);
-  const dock = document.createElement('div');
-  dock.className = 'panel-dock';
-  document.body.append(dock);
-
-  const bars = new Map(sections.map((section) => {
-    const head = section.querySelector('.panel-head');
-    const bar = document.createElement('button');
-    bar.type = 'button';
-    bar.className = 'dock-bar';
-    if (section.dataset.tone) bar.dataset.tone = section.dataset.tone;
-    bar.innerHTML = '<span></span><i class="fold"></i>';
-    bar.firstChild.textContent = head.querySelector('h2').textContent;
-    bar.addEventListener('click', () => {
-      if (section.classList.contains('collapsed')) head.click();
-      const y = section.getBoundingClientRect().top + scrollY - parseFloat(section.style.scrollMarginTop);
-      scrollTo({ top: y });
-    });
-    dock.append(bar);
-    return [section, bar];
-  }));
-
-  function update() {
-    let slot = top.getBoundingClientRect().bottom;
-    dock.style.top = `${slot}px`;
-    const box = document.querySelector('main > section').getBoundingClientRect();
-    dock.style.left = `${box.left}px`;
-    dock.style.width = `${box.width}px`;
-    for (const [section, bar] of bars) {
-      section.style.scrollMarginTop = `${slot}px`; // nothing jumps to a place below the stack
-      const rect = section.getBoundingClientRect();
-      const stuck = !section.hidden && rect.top < slot - 1;
-      bar.hidden = !stuck;
-      if (!stuck) continue;
-      slot += bar.offsetHeight;
-      bar.classList.toggle('passed', rect.bottom <= slot + 1);
-    }
-  }
-
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  const sizes = new ResizeObserver(update);
-  sizes.observe(top);
-  sizes.observe(document.querySelector('main'));
 }
 
 // something inside a collapsed panel is asked for: open it
