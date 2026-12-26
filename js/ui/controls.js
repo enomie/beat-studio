@@ -4,7 +4,7 @@
 
 import { createDrawPad } from '../synth2/drawpad.js';
 import { wake } from '../synth2/wake.js';
-import { GROUPS, SOURCES, TARGETS, SLOT_COUNT } from '../synth2/params.js';
+import { GROUPS, SOURCES, TARGETS, SLOT_COUNT, FX_ORDER } from '../synth2/params.js';
 
 const COLUMNS = ['Sources', 'Resonators', 'Filters', 'Effects', 'LFOs', 'Modulation'];
 export function createControls(container, onChange, prefix = 'p') {
@@ -14,6 +14,7 @@ export function createControls(container, onChange, prefix = 'p') {
   const pads = []; // { def, pad, field }
   const titles = Object.fromEntries(GROUPS.flatMap((g) => g.controls.map((c) => [c.id, `${g.title}: ${c.label}`])));
   const columns = {};
+  const panels = []; // { id, panel }
   for (const name of COLUMNS) {
     columns[name] = el('div', 'column');
     columns[name].append(el('h3', 'column-title', name));
@@ -24,6 +25,7 @@ export function createControls(container, onChange, prefix = 'p') {
     const panel = el('div', 'panel');
     panel.append(el('h3', '', group.title), ...group.controls.map(buildField));
     columns[group.column].append(panel);
+    panels.push({ id: group.id, panel });
   }
 
   const matrix = el('div', 'panel');
@@ -137,8 +139,17 @@ export function createControls(container, onChange, prefix = 'p') {
     return row;
   }
 
+  // dim the parts that are switched off: their values are not heard until one is turned
+  function showActive() {
+    const used = slotRows.filter((s) => s.source.value !== 'off' && s.target.value !== 'off');
+    const sources = new Set(used.map((s) => s.source.value));
+    const moved = new Set(used.map((s) => s.target.value));
+    for (const { id, panel } of panels) panel.classList.toggle('off', !isHeard(id, values, sources, moved));
+  }
+
   // list the modulation at the controls it moves, show the amounts
   function update() {
+    showActive();
     for (const s of slotRows) s.output.textContent = s.amount.value;
     for (const { mods } of Object.values(inputs)) mods.textContent = '';
     for (const { source, target, amount } of slotRows) {
@@ -172,6 +183,27 @@ export function createControls(container, onChange, prefix = 'p') {
       update();
     },
   };
+}
+
+// is the part of the synth with this panel switched on? (see wake.js for what switches it on)
+function isHeard(id, v, sources, moved) {
+  const up = (...ids) => ids.some((i) => v[i] > 0 || moved.has(i));
+  if (/^(lfo\d|env[234])$/.test(id)) return sources.has(id);
+  if (/^filter\d$/.test(id)) return v[`${id}Type`] !== 'off';
+  if (id === 'osc1') return up('osc1Level', 'fm2to1', 'ring');
+  if (id === 'osc2') return up('osc2Level', 'fm2to1', 'ring');
+  if (id === 'osc3') return up('osc3Level', 'fm3to2');
+  if (id === 'mix') return up('noiseLevel', 'fm2to1', 'fm3to2', 'ring') || v.sync === 'on';
+  if (id === 'string') return up('stringLevel');
+  if (id === 'body') return up('bodyLevel');
+  if (id === 'touch') return up('knockLevel');
+  if (id === 'feedback') return up('fbAmount');
+  if (id.startsWith('fx-')) {
+    const type = id.slice(3);
+    const amount = { drive: 'driveMix', compressor: 'compAmount', cabinet: 'cabMix', chorus: 'chorusMix', phaser: 'phaserMix', flanger: 'flangerMix', delay: 'delayMix', reverb: 'reverbMix', resonance: 'resonanceMix' }[type];
+    return FX_ORDER.some((slot) => v[slot] === type) && (!amount || up(amount));
+  }
+  return true;
 }
 
 function option(value, text) {

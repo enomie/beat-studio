@@ -35,6 +35,7 @@ Everything comes from the synth, no special models. Code: `js/synth2/`, ready so
 - [x] v4: all drums of the nine v2 drumkits as presets (synth values only, `js/audio/drumfits.js`, matched against the v2 drums), `js/kits.js`, Drumkit and Drum pattern dropdowns in the Bars panel
 - [x] Genre presets for Acid, Trance, Goa/Psy, Dubstep, Drum & Bass (`js/audio/genrepresets.js`, with their kicks, snares, hats), levelled by measurement
 - [x] Instrument volume slider next to the instrument name (`outLevel`)
+- [x] Parts that are switched off are dimmed and marked "off" in the sound settings
 - [ ] Genre presets: listen and tune by ear
 - [ ] **Five Floors 140** (`js/songs/genres.js`): listen (checked by measurement only)
 - [ ] Listen to all kits; weakest matches by measurement: rim 909, ride bell, triangle, snare 808, the lo-fi drums, brushes

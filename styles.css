@@ -314,6 +314,10 @@ input[type="range"] { width: 100%; height: 20px; margin: 0; accent-color: var(--
 #synthPanels .column-title { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
 #synthPanels .panel { display: block; margin: 0 0 8px; padding: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 #synthPanels .panel h3 { margin: 0 0 4px; font-size: 13px; }
+/* switched off: dimmed, but still usable (turning a control switches it on) */
+#synthPanels .panel.off { background: transparent; border-style: dashed; }
+#synthPanels .panel.off > * { opacity: 0.4; }
+#synthPanels .panel.off > h3::after { content: ' · off'; font-weight: 400; }
 #synthPanels .field { display: grid; grid-template-columns: 92px minmax(0, 1fr) 56px; gap: 0 6px; align-items: center; margin: 2px 0; font-size: 13px; }
 #synthPanels .field-head { display: contents; color: var(--dim); }
 #synthPanels .field-head label { grid-area: 1 / 1; }

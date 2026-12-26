@@ -122,7 +122,7 @@ The keyboard above the footer is always there: click or touch a key, **◀ ▶**
 
 ### Sound settings
 
-The panel follows the signal from left to right. It looks like the test page `synth2.html`.
+The panel follows the signal from left to right. It looks like the test page `synth2.html`. A part that is switched off is dimmed and marked **off**: its values are not heard. Turning one of its controls switches it on.
 
 | Column | What is in it |
 |---|---|
