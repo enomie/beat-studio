@@ -16,10 +16,11 @@ const held = (id, label, outLevel, values) => preset(id, label, {
 });
 const noise = (color, values) => ({ osc1Level: 0, noiseLevel: 1, noiseColor: color, ...values });
 
-// jet thrust: a driven hiss with a low growl under it
-const JET = noise('pink', {
-  osc3Level: 0.5, osc3Wave: 'saw', rootNote: 36, filter1Type: 'lowpass', cutoff1: 0.46, reso1: 0.25, lfo1Shape: 'drift', lfo1Rate: 9,
-  fx1: 'drive', driveType: 'hard', driveAmount: 0.45, driveTone: 0.6, ...slots(['lfo1', 'cutoff1', 0.08]),
+// jet thrust: mostly a low growl, with only a muffled rush of air over it
+const JET = noise('brown', {
+  noiseLevel: 0.55, osc2Level: 0.45, osc2Wave: 'triangle', osc2Fine: 14, osc3Level: 0.6, osc3Wave: 'saw', rootNote: 36,
+  filter1Type: 'lowpass', cutoff1: 0.34, reso1: 0.15, lfo1Shape: 'drift', lfo1Rate: 9,
+  fx1: 'drive', driveType: 'soft', driveAmount: 0.3, driveTone: 0.4, ...slots(['lfo1', 'cutoff1', 0.05]),
 });
 
 // one shot of a firearm: a driven noise burst with a knock. The machine gun is the one of the song Explosion Test
@@ -102,9 +103,9 @@ export const WAR_PRESETS = [
     env2Attack: 1, env2Decay: 0.8, env3Attack: 2, env3Sustain: 1, pan: -0.9, fx1: 'flanger', flangerMix: 0.4, volume: 2,
     ...slots(['env2', 'cutoff1', 0.3], ['env3', 'pitch', -0.45], ['env3', 'pan', 1], ['env3', 'pan', 1]),
   })),
-  held('jetpack', 'Jetpack', 1.1, JET),
+  held('jetpack', 'Jetpack', 1.4, JET),
   // the same thrust, choking: for a tank that runs dry
-  held('jetpack-sputter', 'Jetpack sputtering', 1.3, { ...JET, lfo2Shape: 'random', lfo2Rate: 17, ...slots(['lfo1', 'cutoff1', 0.08], ['lfo2', 'volume', 0.9], ['lfo2', 'cutoff1', 0.15]) }),
+  held('jetpack-sputter', 'Jetpack sputtering', 1.6, { ...JET, lfo2Shape: 'random', lfo2Rate: 17, ...slots(['lfo1', 'cutoff1', 0.08], ['lfo2', 'volume', 0.9], ['lfo2', 'cutoff1', 0.15]) }),
   once('jetpack-ignite', 'Jetpack ignition', 1.2, 0.5, noise('pink', {
     env1Attack: 0.012, filter1Type: 'lowpass', cutoff1: 0.3, env2Attack: 0.07, env2Decay: 0.4, knockLevel: 1, knockTone: 75, knockLength: 0.09,
     fx1: 'drive', driveType: 'hard', driveAmount: 0.45, driveTone: 0.6, ...slots(['env2', 'cutoff1', 0.35]),
