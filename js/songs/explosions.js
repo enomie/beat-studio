@@ -5,7 +5,7 @@
 
 import { STEP_COUNT, TICKS_PER_STEP } from '../constants.js';
 import { slots } from '../synth2/params.js';
-import { MG_SHOT } from '../audio/presets.js';
+import { MG_SHOT } from '../audio/warpresets.js';
 import { BATTLE_LEVEL, BLAST_LEVELS, blastEvents, blastSizing, createBlastSounds, hit, songMake } from '../audio/battle.js';
 
 export function buildExplosions(model, { add: create, newBar }) {
