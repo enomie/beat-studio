@@ -16,6 +16,12 @@ const held = (id, label, outLevel, values) => preset(id, label, {
 });
 const noise = (color, values) => ({ osc1Level: 0, noiseLevel: 1, noiseColor: color, ...values });
 
+// jet thrust: a driven hiss with a low growl under it
+const JET = noise('pink', {
+  osc3Level: 0.5, osc3Wave: 'saw', rootNote: 36, filter1Type: 'lowpass', cutoff1: 0.46, reso1: 0.25, lfo1Shape: 'drift', lfo1Rate: 9,
+  fx1: 'drive', driveType: 'hard', driveAmount: 0.45, driveTone: 0.6, ...slots(['lfo1', 'cutoff1', 0.08]),
+});
+
 // one shot of a firearm: a driven noise burst with a knock. The machine gun is the one of the song Explosion Test
 export const MG_SHOT = {
   osc1Level: 0, noiseLevel: 1, env1Attack: 0.001, env1Decay: 0.09, filter1Type: 'lowpass', cutoff1: 0.74, knockLevel: 0.8, knockTone: 140, knockLength: 0.03,
@@ -96,9 +102,16 @@ export const WAR_PRESETS = [
     env2Attack: 1, env2Decay: 0.8, env3Attack: 2, env3Sustain: 1, pan: -0.9, fx1: 'flanger', flangerMix: 0.4, volume: 2,
     ...slots(['env2', 'cutoff1', 0.3], ['env3', 'pitch', -0.45], ['env3', 'pan', 1], ['env3', 'pan', 1]),
   })),
-  held('jetpack', 'Jetpack', 1, noise('pink', {
-    filter1Type: 'bandpass', cutoff1: 0.45, reso1: 0.2, lfo1Shape: 'drift', lfo1Rate: 9, ...slots(['lfo1', 'cutoff1', 0.08]),
-    fx1: 'drive', driveAmount: 0.3,
+  held('jetpack', 'Jetpack', 1.1, JET),
+  // the same thrust, choking: for a tank that runs dry
+  held('jetpack-sputter', 'Jetpack sputtering', 1.3, { ...JET, lfo2Shape: 'random', lfo2Rate: 17, ...slots(['lfo1', 'cutoff1', 0.08], ['lfo2', 'volume', 0.9], ['lfo2', 'cutoff1', 0.15]) }),
+  once('jetpack-ignite', 'Jetpack ignition', 1.2, 0.5, noise('pink', {
+    env1Attack: 0.012, filter1Type: 'lowpass', cutoff1: 0.3, env2Attack: 0.07, env2Decay: 0.4, knockLevel: 1, knockTone: 75, knockLength: 0.09,
+    fx1: 'drive', driveType: 'hard', driveAmount: 0.45, driveTone: 0.6, ...slots(['env2', 'cutoff1', 0.35]),
+  })),
+  once('jetpack-cutout', 'Jetpack cut-out', 1.1, 0.55, noise('pink', {
+    osc3Level: 0.35, osc3Wave: 'saw', filter1Type: 'lowpass', cutoff1: 0.48, env2Attack: 0.001, env2Decay: 0.45, rootNote: 45,
+    fx1: 'drive', driveAmount: 0.35, ...slots(['env2', 'cutoff1', -0.1], ['env2', 'pitch', 0.3]),
   })),
   // ---- soldier ----
   once('reload', 'Reload click', 1.2, 0.2, {
