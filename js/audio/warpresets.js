@@ -101,11 +101,4 @@ export const WAR_PRESETS = [
   once('reload', 'Reload click', 1.2, 0.2, {
     osc1Level: 0, noiseLevel: 0.2, filter1Type: 'off', bodyLevel: 1, bodyMaterial: 'bar', bodyDecay: 0.08, bodyHard: 1, bodyNoise: 0.9, rootNote: 84, env1Decay: 0.12,
   }),
-  once('step-sand', 'Step on sand', 1.3, 0.11, noise('pink', { env1Attack: 0.012, filter1Type: 'bandpass', cutoff1: 0.52, ...slots(['random', 'cutoff1', 0.06]) })),
-  once('step-rock', 'Step on rock', 3, 0.07, noise('crackle', {
-    crackleRate: 600, filter1Type: 'bandpass', cutoff1: 0.5, knockLevel: 0.5, knockTone: 130, knockLength: 0.02, ...slots(['random', 'cutoff1', 0.08]),
-  })),
-  once('landing', 'Landing', 1.6, 0.3, noise('brown', {
-    filter1Type: 'lowpass', cutoff1: 0.34, knockLevel: 1, knockTone: 60, knockLength: 0.09, fx1: 'drive', driveAmount: 0.3,
-  })),
 ];
