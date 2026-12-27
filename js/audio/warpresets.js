@@ -31,10 +31,13 @@ const explosion = (id, label, size, values) => once(id, label, 1.25, size, noise
   ...slots(['env2', 'cutoff1', 0.45]), ...values,
 }));
 
-// a bullet glancing off: a whine that falls, wavering as the bullet tumbles
-const ricochet = (id, label, values) => once(id, label, 2.6, 0.5, {
-  osc1Wave: 'sine', osc1Level: 0.8, noiseLevel: 0.12, filter1Type: 'off', knockLevel: 0.4, knockTone: 1400, knockLength: 0.008, rootNote: 92,
-  env2Attack: 0.001, env2Decay: 0.3, lfo1Shape: 'sine', lfo1Rate: 34, fx1: 'reverb', reverbMix: 0.18, reverbSize: 0.55, ...values,
+// a bullet glancing off: a sharp crack off the stone, then a whine that falls, wavering more slowly as the bullet tumbles away
+const ricochet = (id, label, values, ...extra) => once(id, label, 2.1, 0.75, {
+  osc1Wave: 'sine', osc1Level: 0.7, osc2Wave: 'sine', osc2Level: 0.22, osc2Semi: 7, osc2Fine: 18, noiseLevel: 0.06, filter1Type: 'off',
+  knockLevel: 0.7, knockTone: 1700, knockLength: 0.006, rootNote: 94,
+  env2Attack: 0.001, env2Decay: 0.45, env3Attack: 0.001, env3Decay: 0.025, lfo1Shape: 'sine', lfo1Rate: 24, fx1: 'reverb', reverbMix: 0.26, reverbSize: 0.7, ...values,
+  ...slots(['env3', 'noiseLevel', 0.8], ['env2', 'pitch', 0.56], ['env2', 'lfo1Rate', 0.3], ['lfo1', 'pitch', 0.13], ['lfo1', 'volume', 0.3],
+    ['random', 'pitch', 0.24], ['random', 'lfo1Rate', 0.15], ...extra),
 });
 
 export const WAR_PRESETS = [
@@ -72,9 +75,9 @@ export const WAR_PRESETS = [
     filter1Type: 'lowpass', cutoff1: 0.3, knockLevel: 0.9, knockTone: 95, knockLength: 0.04, fx1: 'drive', driveAmount: 0.3,
   })),
   // ---- ricochets ----
-  ricochet('ricochet-high', 'Ricochet high', slots(['env2', 'pitch', 0.45], ['lfo1', 'pitch', 0.12], ['random', 'pitch', 0.2])),
-  ricochet('ricochet-low', 'Ricochet low', { rootNote: 80, env1Decay: 0.7, env2Decay: 0.45, lfo1Rate: 22, ...slots(['env2', 'pitch', 0.5], ['lfo1', 'pitch', 0.18], ['random', 'pitch', 0.2]) }),
-  ricochet('ricochet-buzz', 'Ricochet buzz', { osc1Wave: 'saw', filter1Type: 'bandpass', cutoff1: 0.65, reso1: 0.5, lfo1Rate: 55, rootNote: 84, ...slots(['env2', 'pitch', 0.4], ['lfo1', 'volume', 0.6], ['random', 'pitch', 0.25]) }),
+  ricochet('ricochet-high', 'Ricochet high', {}),
+  ricochet('ricochet-low', 'Ricochet low', { rootNote: 83, env1Decay: 1, env2Decay: 0.65, lfo1Rate: 16, knockTone: 1100 }),
+  ricochet('ricochet-buzz', 'Ricochet buzz', { osc1Wave: 'saw', filter1Type: 'bandpass', cutoff1: 0.68, reso1: 0.45, lfo1Rate: 42, rootNote: 86 }),
   // ---- bullets in flight ----
   once('bullet-zip', 'Bullet zip', 4, 0.14, noise('white', {
     volume: 2, env1Attack: 0.04, filter1Type: 'bandpass', cutoff1: 0.62, reso1: 0.6, env2Attack: 0.001, env2Decay: 0.14, ...slots(['env2', 'cutoff1', 0.3], ['random', 'pan', 0.4]),
