@@ -65,6 +65,8 @@ Everything comes from the synth, no special models. Code: `js/synth2/`, ready so
 
 ## To check by ear or by hand
 
+- [ ] **Pistol** and **Machine gun** presets (Voices & FX): listen; the pistol is checked by measurement only
+- [x] Explosions and machine gun moved to `js/audio/battle.js`, so games can use them; the song is unchanged
 - [ ] `[check]` reports: watch the console while using the app
 - [ ] **Legato** (`voiceMode legato`, general): check by ear with Two Voices 72
 - [ ] Vowel filter **Throat** (bass, tenor, alto, soprano; general control): creaks on sung lines, not used by any sound, find the cause

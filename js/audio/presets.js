@@ -26,6 +26,20 @@ const guitar = {
   osc1Level: 0, stringLevel: 1, filter1Type: 'off', env1Sustain: 1,
 };
 
+// one shot of a firearm: a driven noise burst with a knock. The machine gun is the one of the song Explosion Test
+export const MG_SHOT = {
+  osc1Level: 0, noiseLevel: 1, env1Attack: 0.001, env1Decay: 0.09, filter1Type: 'lowpass', cutoff1: 0.74, knockLevel: 0.8, knockTone: 140, knockLength: 0.03,
+  fx1: 'drive', driveType: 'hard', driveAmount: 0.45, driveTone: 0.8,
+  fx2: 'delay', delayTime: '1/8', delayMix: 0, delayFeedback: 0.3, delayTone: 0.3, fx3: 'reverb', reverbMix: 0.08, reverbSize: 0.35, reverbDamp: 0.6,
+};
+// a single shot: sharper and drier than the machine gun, with a lower, longer knock and a little tail
+const PISTOL_SHOT = {
+  ...MG_SHOT, env1Decay: 0.14, cutoff1: 0.82, knockLevel: 1, knockTone: 110, knockLength: 0.05, driveAmount: 0.55, reverbMix: 0.14, reverbSize: 0.5,
+};
+const firearm = (id, label, outLevel, values) => preset('fx', id, label, 3, {
+  fixedPitch: 'yes', rootNote: 58, noteEnd: 'rings on', env1Sustain: 0, volume: 1, velocitySense: 0.8, outLevel, ...values,
+});
+
 export const SYNTH_PRESETS = [
   ...GENRE_PRESETS,
   preset('synth', 'lead', 'Lead', 3, { osc2Level: 0.5, osc2Fine: 8, cutoff1: 0.7 }),
@@ -98,6 +112,8 @@ export const SYNTH_PRESETS = [
     env2Attack: 2.2, env2Decay: 1, env3Attack: 4, lfo1Shape: 'square', lfo1Rate: 17,
     ...slots(['env2', 'cutoff1', 0.45], ['env3', 'pitch', -0.45], ['env3', 'pan', 1], ['lfo1', 'volume', 0.3]),
   }),
+  firearm('pistol', 'Pistol', 1.3, PISTOL_SHOT),
+  firearm('mg', 'Machine gun', 1.4, MG_SHOT),
   preset('fx', 'laser', 'Laser', 4, { osc1Wave: 'sine', osc2Wave: 'sine', osc2Semi: 7, fm2to1: 0.4, filter1Type: 'off', noteEnd: 'rings on', ...shot(0.35), env2Attack: 0.001, env2Decay: 0.12, fx1: 'delay', ...slots(['env2', 'pitch', 0.85]) }),
 
   // the other drums of the drumkits, only values as well

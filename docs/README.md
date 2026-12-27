@@ -170,6 +170,7 @@ js/midi.js                 MIDI export
 js/midiin.js               USB MIDI input
 js/synth2/                 the synth: controls, voice, resonators, effects, audio thread, test page
 js/audio/presets.js        ready sounds
+js/audio/battle.js         explosions and machine gun: layers and timing, for the song and for games
 js/audio/automix.js        auto mix by role
 js/audio/render.js, wav.js WAV export
 js/audio/wavworker.js      worker: levels, trims and encodes the rendered song

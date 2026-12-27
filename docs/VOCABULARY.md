@@ -21,6 +21,7 @@ If a term is listed here, no synonym is used for it.
 |---|---|---|
 | **Instrument** | `synth` (`model.synths`) | One sound of the generator, with its own piano roll. UI says Instrument, code says `synth`. |
 | **Settings** | `params` | All control values of a sound. |
+| **Battle sound** | `battleSound` | An explosion built of several sounds with their timing (`audio/battle.js`), for the song and for games. |
 | **Preset** | `preset` | A ready-made sound (`SYNTH_PRESETS`). Not to be confused with a template. |
 | **Template** | `template` (`TEMPLATES`) | Start state of a whole project. |
 | **Pattern** | `pattern` (`BAR_PATTERNS`) | A ready-made drum rhythm for a bar. |
