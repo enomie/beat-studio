@@ -140,6 +140,24 @@ export const WAR_PRESETS = [
     rootNote: 48, env1Attack: 0.002, volume: 2, osc1Level: 0, noiseLevel: 0, noiseColor: 'crackle', filter1Type: 'bandpass', reso1: 0.05,
     env2Attack: 0.001, env3Attack: 0.09, ...values, ...slots(['env2', 'noiseLevel', 0.7], ['env3', 'noiseLevel', 0.7]),
   })),
+  // a change of magazine, one sound per movement; the game places them in its animation
+  // the sleeve of a synthetic suit as the arm moves
+  once('reload-rustle', 'Reload · suit rustle', 2.6, 0.3, noise('pink', {
+    env1Attack: 0.07, filter1Type: 'bandpass', cutoff1: 0.68, reso1: 0.1, lfo1Shape: 'random', lfo1Rate: 28, lfo2Shape: 'drift', lfo2Rate: 7,
+    ...slots(['lfo1', 'volume', 0.45], ['lfo2', 'cutoff1', 0.1]),
+  })),
+  // plastic dragged over plastic: it catches and slips
+  once('reload-scrape', 'Reload · plastic scrape', 4, 0.5, noise('crackle', {
+    volume: 2, crackleRate: 2000, env1Attack: 0.03, filter1Type: 'bandpass', cutoff1: 0.6, reso1: 0.4, lfo1Shape: 'random', lfo1Rate: 46, lfo2Shape: 'drift', lfo2Rate: 9,
+    ...slots(['lfo1', 'volume', 0.5], ['lfo2', 'cutoff1', 0.08]),
+  })),
+  // the catch touches, then snaps in: dry knocks without a ringing pitch
+  once('reload-click', 'Reload · catch click', 4, 0.045, noise('white', {
+    filter1Type: 'bandpass', cutoff1: 0.66, reso1: 0.15, knockLevel: 0.25, knockTone: 420, knockLength: 0.008,
+  })),
+  once('reload-clack', 'Reload · magazine locks', 3.6, 0.08, noise('white', {
+    filter1Type: 'bandpass', cutoff1: 0.56, reso1: 0.2, knockLevel: 0.8, knockTone: 190, knockLength: 0.022,
+  })),
   once('reload', 'Reload click', 1.2, 0.2, {
     osc1Level: 0, noiseLevel: 0.2, filter1Type: 'off', bodyLevel: 1, bodyMaterial: 'bar', bodyDecay: 0.08, bodyHard: 1, bodyNoise: 0.9, rootNote: 84, env1Decay: 0.12,
   }),
