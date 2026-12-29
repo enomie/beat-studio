@@ -114,6 +114,16 @@ export const WAR_PRESETS = [
     osc3Level: 0.35, osc3Wave: 'saw', filter1Type: 'lowpass', cutoff1: 0.48, env2Attack: 0.001, env2Decay: 0.45, rootNote: 45,
     fx1: 'drive', driveAmount: 0.35, ...slots(['env2', 'cutoff1', -0.1], ['env2', 'pitch', 0.3]),
   })),
+  // ---- wind ----
+  // two loops to be mixed by the game: the rumble is always there, the sand hiss comes with gusts and speed
+  held('wind', 'Wind', 1.3, noise('brown', {
+    filter1Type: 'lowpass', cutoff1: 0.3, reso1: 0.3, lfo1Shape: 'drift', lfo1Rate: 0.7, lfo2Shape: 'drift', lfo2Rate: 1.3,
+    ...slots(['lfo1', 'cutoff1', 0.12], ['lfo2', 'volume', 0.35]),
+  })),
+  held('wind-sand', 'Wind with sand', 1.2, noise('pink', {
+    filter1Type: 'bandpass', cutoff1: 0.62, reso1: 0.35, lfo1Shape: 'drift', lfo1Rate: 1.1, lfo2Shape: 'random', lfo2Rate: 23,
+    ...slots(['lfo1', 'cutoff1', 0.1], ['lfo2', 'volume', 0.2]),
+  })),
   // ---- soldier ----
   once('reload', 'Reload click', 1.2, 0.2, {
     osc1Level: 0, noiseLevel: 0.2, filter1Type: 'off', bodyLevel: 1, bodyMaterial: 'bar', bodyDecay: 0.08, bodyHard: 1, bodyNoise: 0.9, rootNote: 84, env1Decay: 0.12,
