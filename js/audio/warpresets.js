@@ -140,7 +140,7 @@ export const WAR_PRESETS = [
     rootNote: 48, env1Attack: 0.002, volume: 2, osc1Level: 0, noiseLevel: 0, noiseColor: 'crackle', filter1Type: 'bandpass', reso1: 0.05,
     env2Attack: 0.001, env3Attack: 0.09, ...values, ...slots(['env2', 'noiseLevel', 0.7], ['env3', 'noiseLevel', 1]),
   })),
-, 1.2, 0.2, {
+  once('reload', 'Reload click', 1.2, 0.2, {
     osc1Level: 0, noiseLevel: 0.2, filter1Type: 'off', bodyLevel: 1, bodyMaterial: 'bar', bodyDecay: 0.08, bodyHard: 1, bodyNoise: 0.9, rootNote: 84, env1Decay: 0.12,
   }),
 ];
