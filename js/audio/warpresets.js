@@ -53,6 +53,13 @@ export const WAR_PRESETS = [
   shot('pistol', 'Pistol', 1.3, { env1Decay: 0.14, cutoff1: 0.82, knockLevel: 1, knockTone: 110, knockLength: 0.05, driveAmount: 0.55, reverbMix: 0.14, reverbSize: 0.5 }),
   shot('mg', 'Machine gun', 1.4, {}),
   shot('rifle', 'Rifle', 1.3, { env1Decay: 0.11, cutoff1: 0.86, knockLevel: 0.9, knockTone: 170, knockLength: 0.025, driveAmount: 0.6, reverbMix: 0.12, reverbSize: 0.45 }),
+  // a heavy one: a bright crack that darkens at once over a falling boom and a low knock
+  once('heavy-mg', 'Heavy machine gun', 1.2, 0.22, noise('pink', {
+    rootNote: 34, osc1Wave: 'sine', osc1Level: 0.3, filter1Type: 'lowpass', cutoff1: 0.62, env2Attack: 0.001, env2Decay: 0.065,
+    env3Attack: 0.001, env3Decay: 0.035, knockLevel: 0.7, knockTone: 90, knockLength: 0.055,
+    fx1: 'drive', driveType: 'hard', driveAmount: 0.5, driveTone: 0.75, fx2: 'compressor', compAmount: 0.4, fx3: 'reverb', reverbMix: 0.12, reverbSize: 0.5, reverbDamp: 0.7,
+    ...slots(['env2', 'cutoff1', 0.32], ['env3', 'pitch', 0.6]),
+  })),
   once('launcher', 'Rocket launcher', 1.4, 0.6, noise('pink', {
     filter1Type: 'lowpass', cutoff1: 0.35, env2Attack: 0.08, env2Decay: 0.4, knockLevel: 1, knockTone: 65, knockLength: 0.1,
     fx1: 'drive', driveAmount: 0.4, fx2: 'reverb', reverbMix: 0.18, ...slots(['env2', 'cutoff1', 0.35]),
