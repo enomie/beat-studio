@@ -138,7 +138,7 @@ export const WAR_PRESETS = [
     ['boot-sand-land', 'Boot on sand · landing', 2, { env2Decay: 0.11, env3Decay: 0.2, crackleRate: 1100, cutoff1: 0.6, knockLevel: 0.5, knockTone: 65, knockLength: 0.11 }],
   ].map(([id, label, outLevel, values]) => once(id, label, outLevel, 1.1, {
     rootNote: 48, env1Attack: 0.002, volume: 2, osc1Level: 0, noiseLevel: 0, noiseColor: 'crackle', filter1Type: 'bandpass', reso1: 0.05,
-    env2Attack: 0.001, env3Attack: 0.09, ...values, ...slots(['env2', 'noiseLevel', 0.7], ['env3', 'noiseLevel', 1]),
+    env2Attack: 0.001, env3Attack: 0.09, ...values, ...slots(['env2', 'noiseLevel', 0.7], ['env3', 'noiseLevel', 0.7]),
   })),
   once('reload', 'Reload click', 1.2, 0.2, {
     osc1Level: 0, noiseLevel: 0.2, filter1Type: 'off', bodyLevel: 1, bodyMaterial: 'bar', bodyDecay: 0.08, bodyHard: 1, bodyNoise: 0.9, rootNote: 84, env1Decay: 0.12,
