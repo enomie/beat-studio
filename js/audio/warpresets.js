@@ -88,6 +88,20 @@ export const WAR_PRESETS = [
   once('impact-body', 'Impact on a body', 1.6, 0.1, noise('brown', {
     filter1Type: 'lowpass', cutoff1: 0.3, knockLevel: 0.9, knockTone: 95, knockLength: 0.04, fx1: 'drive', driveAmount: 0.3,
   })),
+  // ---- fruits ----
+  // a bullet into a taut juicy skin: a soft low plop with a short wet smack
+  once('fruit-hit', 'Fruit hit', 1.8, 0.14, noise('pink', {
+    rootNote: 50, osc1Wave: 'sine', osc1Level: 0.7, noiseLevel: 0.5, filter1Type: 'lowpass', cutoff1: 0.42, reso1: 0.3,
+    env1Attack: 0.004, env2Attack: 0.001, env2Decay: 0.07, env3Attack: 0.001, env3Decay: 0.06, knockLevel: 0.35, knockTone: 140, knockLength: 0.03,
+    ...slots(['env2', 'cutoff1', 0.25], ['env3', 'pitch', 0.6]),
+  })),
+  // it bursts: a wet splash that closes, then gurgling drops coming down
+  once('fruit-burst', 'Fruit burst', 1.8, 0.6, noise('pink', {
+    rootNote: 45, osc1Wave: 'sine', osc1Level: 0.4, noiseLevel: 0.6, filter1Type: 'lowpass', cutoff1: 0.45, reso1: 0.45,
+    env1Attack: 0.003, env2Attack: 0.001, env2Decay: 0.09, env3Attack: 0.14, env3Decay: 0.35, env3Sustain: 0, env4Attack: 0.001, env4Decay: 0.07,
+    lfo1Shape: 'random', lfo1Rate: 22, knockLevel: 0.5, knockTone: 110, knockLength: 0.045,
+    ...slots(['env2', 'cutoff1', 0.35], ['env3', 'noiseLevel', 0.4], ['lfo1', 'cutoff1', 0.14], ['lfo1', 'volume', 0.6], ['env4', 'pitch', 0.55]),
+  })),
   // ---- ricochets ----
   ricochet('ricochet-high', 'Ricochet high', {}),
   ricochet('ricochet-low', 'Ricochet low', { rootNote: 83, env1Decay: 1, env2Decay: 0.65, lfo1Rate: 16, knockTone: 1100 }),
