@@ -1,1 +1,30 @@
-{"version":"0.0.1","configurations":[{"name":"beat","runtimeExecutable":"python3","runtimeArgs":["serve.py","8897"],"port":8897}]}
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "beat",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py",
+        "8897"
+      ],
+      "port": 8897
+    },
+    {
+      "name": "billard",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/johann/MyBrew/Billard",
+        "run",
+        "dev",
+        "--",
+        "/Users/johann/MyBrew/Billard",
+        "--port",
+        "5199",
+        "--strictPort"
+      ],
+      "port": 5199
+    }
+  ]
+}
