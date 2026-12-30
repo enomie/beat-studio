@@ -145,6 +145,10 @@ export const WAR_PRESETS = [
     filter1Type: 'bandpass', cutoff1: 0.62, reso1: 0.35, lfo1Shape: 'drift', lfo1Rate: 1.1, lfo2Shape: 'random', lfo2Rate: 23,
     ...slots(['lfo1', 'cutoff1', 0.1], ['lfo2', 'volume', 0.2]),
   })),
+  // grains hitting the helmet: single high ticks at random moments, coming in little flurries
+  held('wind-grit', 'Wind grit', 1.2, noise('crackle', {
+    crackleRate: 35, filter1Type: 'highpass', cutoff1: 0.8, reso1: 0.2, lfo1Shape: 'drift', lfo1Rate: 1.7, ...slots(['lfo1', 'volume', 0.5]),
+  })),
   // ---- soldier ----
   // a boot on gritty sand in two phases: the heel thuds (envelope 2), then the sole rolls off and crunches (envelope 3)
   ...[
