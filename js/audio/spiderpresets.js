@@ -32,6 +32,7 @@ export const SPIDER_PRESETS = [
   }),
   // hit: a short shrill yelp that snaps down, with a rattle of the mandibles
   once('warrior-pain', 'Warrior · pain', 80, 0.004, 0.45, {
+    outLevel: 1.8,
     osc1Wave: 'saw', osc1Unison: 3, osc1Detune: 45, osc2Wave: 'pulse', osc2Level: 0.6, osc2Semi: 6, noiseLevel: 0.4, ring: 0.5, fm2to1: 0.35,
     filter1Type: 'bandpass', cutoff1: 0.74, reso1: 0.55, env2Attack: 0.001, env2Decay: 0.3, lfo1Shape: 'square', lfo1Rate: 38, lfo2Shape: 'random', lfo2Rate: 29,
     ...slots(['env2', 'pitch', 0.4], ['lfo1', 'volume', 0.4], ['lfo2', 'pitch', 0.16], ['env2', 'cutoff1', 0.15], ['random', 'pitch', 0.15]),
