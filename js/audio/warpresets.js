@@ -152,11 +152,11 @@ export const WAR_PRESETS = [
   // ---- soldier ----
   // a boot on gritty sand in two phases: the heel thuds (envelope 2), then the sole rolls off and crunches (envelope 3)
   ...[
-    ['boot-sand-step', 'Boot on sand · step', 2.7, { env2Decay: 0.06, env3Decay: 0.11, crackleRate: 900, cutoff1: 0.64, knockLevel: 0.22, knockTone: 80, knockLength: 0.05 }],
-    ['boot-sand-land', 'Boot on sand · landing', 2, { env2Decay: 0.11, env3Decay: 0.2, crackleRate: 1100, cutoff1: 0.6, knockLevel: 0.5, knockTone: 65, knockLength: 0.11 }],
-  ].map(([id, label, outLevel, values]) => once(id, label, outLevel, 1.1, {
+    ['boot-sand-step', 'Boot on sand · step', 2.7, { env2Decay: 0.06, env3Decay: 0.11, crackleRate: 900, cutoff1: 0.64, knockLevel: 0.22, knockTone: 80, knockLength: 0.05, crunch: 0.5 }],
+    ['boot-sand-land', 'Boot on sand · landing', 2, { env2Decay: 0.11, env3Decay: 0.2, crackleRate: 1100, cutoff1: 0.6, knockLevel: 0.5, knockTone: 65, knockLength: 0.11, crunch: 0.7 }],
+  ].map(([id, label, outLevel, { crunch, ...values }]) => once(id, label, outLevel, 1.1, {
     rootNote: 48, env1Attack: 0.002, volume: 2, osc1Level: 0, noiseLevel: 0, noiseColor: 'crackle', filter1Type: 'bandpass', reso1: 0.05,
-    env2Attack: 0.001, env3Attack: 0.09, ...values, ...slots(['env2', 'noiseLevel', 0.7], ['env3', 'noiseLevel', 0.7]),
+    env2Attack: 0.001, env3Attack: 0.09, ...values, ...slots(['env2', 'noiseLevel', 0.7], ['env3', 'noiseLevel', crunch]),
   })),
   // a change of magazine, one sound per movement; the game places them in its animation
   // the sleeve of a synthetic suit as the arm moves
