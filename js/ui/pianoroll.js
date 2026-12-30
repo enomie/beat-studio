@@ -63,20 +63,32 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
   let shownBar = null;
   const ticks = () => getBar().steps * TICKS_PER_STEP;
 
+  // The part of the view that is really seen: inside the window, between the top bar and the keyboard
+  // at the bottom (both stick over the page), above the automation curves. Offsets within the view.
+  // With the page scrolled away from the roll: the whole view.
+  function visible() {
+    const box = scroller.getBoundingClientRect();
+    const dock = content.querySelector('.auto-dock')?.offsetHeight ?? 0;
+    const edge = (selector, side, fallback) => document.querySelector(selector)?.getBoundingClientRect()[side] ?? fallback;
+    const top = Math.max(0, edge('.bar', 'bottom', 0) - box.top);
+    const bottom = Math.min(scroller.clientHeight - dock, edge('.foot', 'top', innerHeight) - box.top, innerHeight - box.top);
+    return bottom - top >= 3 * rowH ? { top, height: bottom - top } : { top: 0, height: scroller.clientHeight - dock };
+  }
+
   // scroll so that "pitch" is in the middle
   function scrollToPitch(pitch, behavior = 'instant') {
     const i = rows.findIndex((p) => p <= pitch);
-    const top = (i < 0 ? rows.length : i) * rowH + rowH / 2 - scroller.clientHeight / 2;
+    const view = visible();
+    const top = (i < 0 ? rows.length : i) * rowH + rowH / 2 - view.top - view.height / 2;
     scroller.scrollTo({ top, behavior });
   }
 
-  // height of the view that is not covered by the automation curves
-  const viewHeight = () => scroller.clientHeight - (content.querySelector('.auto-dock')?.offsetHeight ?? 0);
   const inBar = () => getNotes().filter((n) => n.start < ticks());
   const inColumns = (n) => n.start + n.length > tickAt(KEY_W) && n.start < tickAt(width);
   const inRows = (n) => {
     const y = rows.indexOf(n.pitch) * rowH;
-    return y + rowH > scroller.scrollTop && y < scroller.scrollTop + viewHeight();
+    const view = visible();
+    return y >= scroller.scrollTop + view.top && y + rowH <= scroller.scrollTop + view.top + view.height;
   };
 
   // scroll to the notes: horizontally only if none is in view, vertically to where the most of them are
@@ -84,7 +96,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
     if (!notes.some(inColumns)) scroller.scrollLeft = Math.min(...notes.map((n) => n.start)) * pxPerTick - 24;
     const pitches = notes.filter(inColumns).map((n) => n.pitch).sort((a, b) => a - b);
     if (!pitches.length) return;
-    const span = Math.max(1, Math.floor(viewHeight() / rowH) - 2);
+    const span = Math.max(1, Math.floor(visible().height / rowH) - 2);
     let best = [0, 0]; // first and last index of the fullest window
     for (let lo = 0, hi = 0; hi < pitches.length; hi++) {
       while (pitches[hi] - pitches[lo] > span) lo++;
