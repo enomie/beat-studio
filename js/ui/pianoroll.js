@@ -55,7 +55,8 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
   let width = 0;
   let KEY_W = KEY_W_WIDE;
   let drag = null;
-  let shown = null; // synth and bar last shown, and the octave
+  let shown = null; // what was last shown: { synth, bar, octave, notes }
+  let hidden = false; // the panel was collapsed
   const content = canvas.parentElement; // as wide as the whole bar; the canvas sticks to the left of the view
   const scroller = content.parentElement;
   let pxPerTick = 1;
@@ -69,20 +70,44 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
     scroller.scrollTo({ top, behavior });
   }
 
+  // height of the view that is not covered by the automation curves
+  const viewHeight = () => scroller.clientHeight - (content.querySelector('.auto-dock')?.offsetHeight ?? 0);
+  const inBar = () => getNotes().filter((n) => n.start < ticks());
+  const inColumns = (n) => n.start + n.length > tickAt(KEY_W) && n.start < tickAt(width);
+  const inRows = (n) => {
+    const y = rows.indexOf(n.pitch) * rowH;
+    return y + rowH > scroller.scrollTop && y < scroller.scrollTop + viewHeight();
+  };
+
+  // scroll to the notes: horizontally only if none is in view, vertically to where the most of them are
+  function showNotes(notes) {
+    if (!notes.some(inColumns)) scroller.scrollLeft = Math.min(...notes.map((n) => n.start)) * pxPerTick - 24;
+    const pitches = notes.filter(inColumns).map((n) => n.pitch).sort((a, b) => a - b);
+    if (!pitches.length) return;
+    const span = Math.max(1, Math.floor(viewHeight() / rowH) - 2);
+    let best = [0, 0]; // first and last index of the fullest window
+    for (let lo = 0, hi = 0; hi < pitches.length; hi++) {
+      while (pitches[hi] - pitches[lo] > span) lo++;
+      if (hi - lo > best[1] - best[0]) best = [lo, hi];
+    }
+    scrollToPitch(Math.round((pitches[best[0]] + pitches[best[1]]) / 2));
+  }
+
   const cell = () => (raster === 'step' ? TICKS_PER_STEP : raster === 'triplet' ? TICKS_PER_TRIPLET : TICKS_PER_STEP / 2);
   // x is relative to the view (the canvas), the keyboard stays at the left
   const xOf = (tick) => KEY_W + tick * pxPerTick - scroller.scrollLeft;
   const tickAt = (x) => (x - KEY_W + scroller.scrollLeft) / pxPerTick;
   const rowAt = (y) => Math.min(rows.length - 1, Math.max(0, Math.floor(y / rowH)));
 
-  function render() {
+  // edited: the change was made in the roll itself, then the view never moves
+  function render(edited = false) {
     const synth = getSynth();
     // forget selected notes that are gone (other bar or sound, undo)
     const present = new Set(getNotes());
     for (const n of selected) if (!present.has(n)) selected.delete(n);
     rows = rowPitches();
     width = scroller.clientWidth;
-    if (!width) return;
+    if (!width) { hidden = true; return; }
     KEY_W = matchMedia(NARROW).matches ? KEY_W_NARROW : KEY_W_WIDE;
     const steps = getBar().steps;
     const stepW = Math.max(MIN_STEP_W, (width - KEY_W) / steps);
@@ -102,18 +127,23 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw(synth);
 
-    // other sound or bar: show the vertical middle of its notes, without notes the octave of the sound.
-    // While editing the view stays.
-    const bar = getBar().id;
-    const middle = windowBase(synth.octave) + WINDOW_SPAN / 2;
-    if (shown?.synth !== synth || shown.bar !== bar) {
-      const pitches = getNotes().map((n) => n.pitch);
-      if (pitches.length) scrollToPitch(Math.round((Math.min(...pitches) + Math.max(...pitches)) / 2));
-      else if (shown?.synth !== synth) scrollToPitch(middle);
-    } else if (shown.octave !== synth.octave) scrollToPitch(middle, 'smooth');
-    shown = { synth, bar, octave: synth.octave };
+    // The view follows the notes: always to them on another sound or bar, otherwise only if something
+    // outside the roll (preset, melody, recording, undo, reopening the panel) left none of them in view.
+    // Without notes it shows the octave of the sound.
+    const notes = inBar();
+    const now = { synth: synth.id, bar: getBar().id, octave: synth.octave, notes: notes.map((n) => `${n.pitch}:${n.start}`).join() };
+    if (!edited) {
+      const otherSound = shown?.synth !== now.synth;
+      const octave = shown?.octave !== now.octave;
+      if (notes.length) {
+        const lost = (hidden || octave || shown?.notes !== now.notes) && !notes.some((n) => inColumns(n) && inRows(n));
+        if (otherSound || shown.bar !== now.bar || lost) showNotes(notes);
+      } else if (otherSound || octave) scrollToPitch(windowBase(synth.octave) + WINDOW_SPAN / 2);
+    }
+    shown = now;
+    hidden = false;
+    draw(synth);
   }
 
   function draw(synth) {
@@ -289,7 +319,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
       drag = { mode: 'stop', index };
     }
     onChange();
-    render();
+    render(true);
     return true;
   }
 
@@ -334,7 +364,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
       if (target) {
         getNotes().splice(getNotes().indexOf(target), 1);
         onChange();
-        render();
+        render(true);
       }
       return;
     }
@@ -380,7 +410,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
       group.forEach((n) => onPreview(n.pitch));
       drag = { note: group[0], group, mode: 'resize', startX: x, startY: y, moved: true, grab: 0, created: true };
       onChange();
-      render();
+      render(true);
     }
   });
 
@@ -453,7 +483,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
         o.n.length = Math.min(max, Math.max(1, o.length + dt));
       }
       onChange();
-      render();
+      render(true);
       return;
     }
 
@@ -464,7 +494,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
       if (length >= 1 && length !== note.length) {
         grp.forEach((m) => { m.length = length; });
         onChange();
-        render();
+        render(true);
       }
     } else {
       const start = Math.min(ticks() - note.length, Math.max(0, Math.round((tickAt(x) - drag.grab) / cell()) * cell()));
@@ -474,7 +504,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
         note.start = start;
         note.pitch = pitch;
         onChange();
-        render();
+        render(true);
       }
     }
   });
@@ -491,7 +521,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
     if (getChord().length > 1) {
       placeChord(note.pitch, note.start, note.length, true).forEach((n) => onPreview(n.pitch));
       onChange();
-      render();
+      render(true);
       return;
     }
     // simple click on an existing note: next volume level, after the last one remove
@@ -499,7 +529,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
     if (idx + 1 < LEVELS.length) note.level = LEVELS[idx + 1];
     else getNotes().splice(getNotes().indexOf(note), 1);
     onChange();
-    render();
+    render(true);
   }
   // Moves the notes in "origin" (their state before the move) by ticks and semitones, all or none:
   // the group stays inside the bar and keyboard and does not land on a note outside of it.
@@ -512,7 +542,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
     if (blocked || origin.every((o) => o.n.start === o.start + t && o.n.pitch === o.pitch + d)) return;
     origin.forEach((o) => { o.n.start = o.start + t; o.n.pitch = o.pitch + d; });
     onChange();
-    render();
+    render(true);
   }
 
   const copy = () => {
@@ -526,7 +556,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
     for (let i = notes.length - 1; i >= 0; i--) if (selected.has(notes[i])) notes.splice(i, 1);
     selected.clear();
     onChange();
-    render();
+    render(true);
   };
 
   // notes in the way are replaced, what does not fit into the bar is left out or cut
@@ -543,7 +573,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
     selected.clear();
     for (const n of added.slice(0, Math.max(0, MAX_NOTES - notes.length))) { notes.push(n); selected.add(n); }
     onChange();
-    render();
+    render(true);
   }
 
   // Keyboard for the selection. Returns true if the key was used.
@@ -588,7 +618,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
 
-  new ResizeObserver(render).observe(scroller);
+  new ResizeObserver(() => render()).observe(scroller);
   let scrolled = 0;
   scroller.addEventListener('scroll', () => {
     if (scroller.scrollLeft === scrolled) return; // vertical scrolling needs no redraw
@@ -612,7 +642,7 @@ export function createPianoRoll(canvas, { getSynth, getBar, getNotes, onChange, 
           const next = Math.min(ZOOM.length - 1, Math.max(0, zoomLevel + dir));
           if (next === zoomLevel) break;
           zoomLevel = next;
-          render();
+          render(true);
         } while (dir && pxPerTick === before);
       }
       scroller.scrollLeft = center * pxPerTick - half;
