@@ -1,4 +1,4 @@
-// Giant hostile spiders: three kinds (warrior, tank, harvestman), each with lurking, attack, death and a step on
+// Giant hostile spiders: three kinds (warrior, tank, harvestman), each with lurking, attack, pain, death and a step on
 // sand and on rock. Only values of the synth, as in presets.js. Irregular on purpose, nothing like a human or a dog.
 
 import { slots } from '../synth2/params.js';
@@ -29,6 +29,13 @@ export const SPIDER_PRESETS = [
     filter1Type: 'bandpass', cutoff1: 0.7, reso1: 0.45, env2Attack: 0.45, env2Decay: 0.7, env2Sustain: 0.3, lfo1Shape: 'random', lfo1Rate: 43, lfo2Shape: 'drift', lfo2Rate: 9,
     ...slots(['env2', 'pitch', 0.42], ['lfo1', 'volume', 0.55], ['lfo2', 'pitch', 0.14], ['env2', 'cutoff1', 0.2], ['random', 'pitch', 0.12]),
     fx1: 'drive', driveType: 'fold', driveAmount: 0.45, driveTone: 0.75, ...reverb('fx2', 0.25, 0.65),
+  }),
+  // hit: a short shrill yelp that snaps down, with a rattle of the mandibles
+  once('warrior-pain', 'Warrior · pain', 80, 0.004, 0.45, {
+    osc1Wave: 'saw', osc1Unison: 3, osc1Detune: 45, osc2Wave: 'pulse', osc2Level: 0.6, osc2Semi: 6, noiseLevel: 0.4, ring: 0.5, fm2to1: 0.35,
+    filter1Type: 'bandpass', cutoff1: 0.74, reso1: 0.55, env2Attack: 0.001, env2Decay: 0.3, lfo1Shape: 'square', lfo1Rate: 38, lfo2Shape: 'random', lfo2Rate: 29,
+    ...slots(['env2', 'pitch', 0.4], ['lfo1', 'volume', 0.4], ['lfo2', 'pitch', 0.16], ['env2', 'cutoff1', 0.15], ['random', 'pitch', 0.15]),
+    fx1: 'drive', driveType: 'fold', driveAmount: 0.4, driveTone: 0.75, ...reverb('fx2', 0.22, 0.6),
   }),
   // the screech falls and breaks into gurgling
   once('warrior-death', 'Warrior · death', 72, 0.01, 2.2, {
@@ -63,6 +70,14 @@ export const SPIDER_PRESETS = [
     ...slots(['env2', 'cutoff1', 0.3], ['env2', 'pitch', 0.2], ['lfo1', 'volume', 0.5], ['lfo2', 'pitch', 0.13], ['env3', 'noiseLevel', 0.6], ['env3', 'cutoff1', 0.3]),
     fx1: 'drive', driveType: 'hard', driveAmount: 0.6, driveTone: 0.5, fx2: 'compressor', compAmount: 0.5, ...reverb('fx3', 0.3, 0.8),
   }),
+  // hit: an angry bellow from deep inside, the armour knocks
+  once('tank-pain', 'Tank · pain', 34, 0.02, 0.9, {
+    osc1Wave: 'saw', osc1Unison: 5, osc1Detune: 45, osc2Wave: 'pulse', osc2Level: 0.6, osc2Semi: 1, osc3Level: 0.7, osc3Wave: 'saw', noiseLevel: 0.35, noiseColor: 'pink', ring: 0.35,
+    filter1Type: 'lowpass', cutoff1: 0.38, reso1: 0.55, env2Attack: 0.001, env2Decay: 0.6, lfo1Shape: 'random', lfo1Rate: 23, lfo2Shape: 'drift', lfo2Rate: 8,
+    knockLevel: 0.8, knockTone: 65, knockLength: 0.12,
+    ...slots(['env2', 'cutoff1', 0.3], ['env2', 'pitch', 0.28], ['lfo1', 'volume', 0.45], ['lfo2', 'pitch', 0.14], ['random', 'pitch', 0.1]),
+    fx1: 'drive', driveType: 'hard', driveAmount: 0.55, driveTone: 0.5, ...reverb('fx2', 0.24, 0.7),
+  }),
   // a long outflow of air while the armour cracks
   once('tank-death', 'Tank · death', 29, 0.02, 3.8, noise('brown', {
     osc1Level: 0.55, osc1Wave: 'saw', osc3Level: 0.6, osc3Wave: 'pulse', bodyLevel: 0.7, bodyMaterial: 'wood', bodyDecay: 0.25, bodyHard: 1, bodyNoise: 1,
@@ -96,6 +111,13 @@ export const SPIDER_PRESETS = [
     filter1Type: 'highpass', cutoff1: 0.45, lfo1Shape: 'square', lfo1Rate: 9, env2Attack: 1, env2Sustain: 1, env3Attack: 1.2, env3Sustain: 1,
     ...slots(['env2', 'lfo1Rate', 0.8], ['lfo1', 'volume', 0.8], ['env2', 'pitch', 0.3], ['env3', 'fm2to1', 0.4], ['random', 'pitch', 0.1]),
     fx1: 'drive', driveType: 'soft', driveAmount: 0.35, ...reverb('fx2', 0.3, 0.7, 0.35),
+  }),
+  // hit: a thin high shriek that trembles, with a brittle snap
+  once('harvestman-pain', 'Harvestman · pain', 90, 0.006, 0.6, {
+    osc1Wave: 'sine', osc2Wave: 'sine', osc2Level: 0.5, osc2Semi: 1, osc2Fine: 35, fm2to1: 0.4, noiseLevel: 0.5, noiseColor: 'crackle', crackleRate: 500,
+    filter1Type: 'highpass', cutoff1: 0.45, env2Attack: 0.001, env2Decay: 0.4, lfo1Shape: 'sine', lfo1Rate: 19, lfo2Shape: 'random', lfo2Rate: 33,
+    ...slots(['env2', 'pitch', 0.3], ['lfo1', 'pitch', 0.16], ['lfo2', 'volume', 0.35], ['random', 'pitch', 0.14]),
+    fx1: 'drive', driveType: 'soft', driveAmount: 0.3, ...reverb('fx2', 0.32, 0.7, 0.35),
   }),
   // brittle splintering and a whimper that fades
   once('harvestman-death', 'Harvestman · death', 82, 0.01, 2.8, {
