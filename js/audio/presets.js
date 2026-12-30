@@ -6,8 +6,9 @@ import { DRUM_FITS } from './drumfits.js';
 import { GENRES, GENRE_PRESETS } from './genrepresets.js';
 import { WAR, WAR_PRESETS } from './warpresets.js';
 import { STEPS, STEP_PRESETS } from './steppresets.js';
+import { SPIDERS, SPIDER_PRESETS } from './spiderpresets.js';
 
-export const CATEGORIES = [...GENRES, ['synth', 'Synths'], ['keys', 'Keys & mallets'], ['guitar', 'Strings & guitars'], ['drums', 'Drums'], WAR, STEPS, ['fx', 'Voices & FX']];
+export const CATEGORIES = [...GENRES, ['synth', 'Synths'], ['keys', 'Keys & mallets'], ['guitar', 'Strings & guitars'], ['drums', 'Drums'], WAR, STEPS, SPIDERS, ['fx', 'Voices & FX']];
 
 const preset = (cat, id, label, octave, values) => ({ cat, id, label, octave, values });
 
@@ -32,6 +33,7 @@ export const SYNTH_PRESETS = [
   ...GENRE_PRESETS,
   ...WAR_PRESETS,
   ...STEP_PRESETS,
+  ...SPIDER_PRESETS,
   preset('synth', 'lead', 'Lead', 3, { osc2Level: 0.5, osc2Fine: 8, cutoff1: 0.7 }),
   preset('synth', 'vibrato', 'Vibrato lead', 3, { osc2Level: 0.6, osc2Fine: 9, cutoff1: 0.65, reso1: 0.25, lfo1Fade: 0.6, ...slots(['lfo1', 'pitch', 0.09]) }),
   preset('synth', 'bass', 'Bass', 1, { osc3Level: 0.6, osc3Wave: 'sine', cutoff1: 0.3, reso1: 0.3, env1Sustain: 0.8, env2Decay: 0.25, ...slots(['env2', 'cutoff1', 0.3]) }),

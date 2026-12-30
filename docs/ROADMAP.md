@@ -67,6 +67,7 @@ Everything comes from the synth, no special models. Code: `js/synth2/`, ready so
 
 - [ ] Preset category **Footsteps** (`js/audio/steppresets.js`, after Ragdoll Fun): listen material by material; mud is the roughest (checked by measurement only)
 - [ ] Preset category **War Noises** (`js/audio/warpresets.js`): listen group by group (checked by measurement only)
+- [ ] Preset category **Spiders** (`js/audio/spiderpresets.js`, for Swarmfront): listen kind by kind (checked by measurement only)
 - [x] Explosions and machine gun moved to `js/audio/battle.js`, so games can use them; the song is unchanged
 - [ ] `[check]` reports: watch the console while using the app
 - [ ] **Legato** (`voiceMode legato`, general): check by ear with Two Voices 72
